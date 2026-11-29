@@ -2,7 +2,7 @@
 layout: post
 title: "Admissions Prediction"
 date: 2026-11-02
-last_modified_at: 2026-11-09
+last_modified_at: 2026-11-29
 ---
 
 <!--more-->
@@ -18,8 +18,8 @@ last_modified_at: 2026-11-09
 |2022|19|52|3|15.8%|
 |2023|18|42|5|27.8%|
 |2024|18|14|3|16.7%|
-|2025|18|*unknown*|1<sup>?</sup>|5.6%|
-|2026|18|*unknown*|5<sup>?</sup>|27.8%|
+|2025|18|*unknown*|1|5.6%|
+|2026|18|*unknown*|5|27.8%|
 |2027|20|*unknown*|*TBD*|*TBD*|
 |2028|||||
 
@@ -33,26 +33,25 @@ xychart-beta
     line "Share (%)" [25, 5.3, 15.8, 27.8, 16.7, 5.6, 27.8, 0]
 ```
 
-## Applied Economics
+## Business Administration
 
-|Year|Admission Quota|First-Choice Applicants|First-Choice Admissions|Share of First-Choice Admissions|
-|:---:|:---:|:---:|:---:|:---:|
-|2020|28|28|5|17.9%|
-|2021|34|73|7|20.6%|
-|2022|25|84|3|12%|
-|2023|27|64|9|33.3%|
-|2024|29|45|8|27.6%|
-|2025|28|*unknown*|6<sup>?</sup>|21.4%|
-|2026|29|*unknown*|9<sup>?</sup>|31%|
-|2027|31|*unknown*|*TBD*|*TBD*|
-|2028|||||
+|Year|Admission Quota|First-Choice Admissions|Share of First-Choice Admissions|
+|:---:|:---:|:---:|:---:|
+|2021|19|11|57.9%|
+|2022|20|16|80%|
+|2023|20|20|100%|
+|2024|20|11|55%|
+|2025|19|3|15.9%|
+|2026|19|4|21.1%|
+|2027|19|*TBD*|*TBD*|
+|2028||||
 
 ```mermaid
 xychart-beta
-    title "Admission Trends (2020-2027)"
-    x-axis [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]
-    y-axis "Count / Percentage" 0 --> 40
-    line "Admission Quota" [28, 34, 25, 27, 29, 28, 29, 31]
-    bar "First-Choice Admissions" [5, 7, 3, 9, 8, 6, 9, 0]
-    line "Share (%)" [17.9, 20.6, 12, 33.3, 27.6, 21.4, 31, 0]
+    title "Admission Trends (2021-2027)"
+    x-axis [2021, 2022, 2023, 2024, 2025, 2026, 2027]
+    y-axis "Count / Percentage" 0 --> 120
+    line "Admission Quota" [19, 20, 20, 20, 19, 19, 19]
+    bar "First-Choice Admissions" [11, 16, 20, 11, 3, 4, 0]
+    line "Share (%)" [57.9, 80, 100, 55, 15.9, 21.1, 0]
 ```
