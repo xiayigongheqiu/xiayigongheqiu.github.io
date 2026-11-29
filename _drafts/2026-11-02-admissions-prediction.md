@@ -55,3 +55,27 @@ xychart-beta
     bar "First-Choice Admissions" [11, 16, 20, 11, 3, 4, 0]
     line "Share (%)" [57.9, 80, 100, 55, 15.9, 21.1, 0]
 ```
+
+## Applied Economics
+
+|Year|Admission Quota|First-Choice Applicants|First-Choice Admissions|Share of First-Choice Admissions|
+|:---:|:---:|:---:|:---:|:---:|
+|2020|28|28|5|17.9%|
+|2021|34|73|7|20.6%|
+|2022|25|84|3|12%|
+|2023|27|64|9|33.3%|
+|2024|29|45|8|27.6%|
+|2025|28|*unknown*|6<sup>?</sup>|21.4%|
+|2026|29|*unknown*|9<sup>?</sup>|31%|
+|2027|31|*unknown*|*TBD*|*TBD*|
+|2028|||||
+
+```mermaid
+xychart-beta
+    title "Admission Trends (2020-2027)"
+    x-axis [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]
+    y-axis "Count / Percentage" 0 --> 40
+    line "Admission Quota" [28, 34, 25, 27, 29, 28, 29, 31]
+    bar "First-Choice Admissions" [5, 7, 3, 9, 8, 6, 9, 0]
+    line "Share (%)" [17.9, 20.6, 12, 33.3, 27.6, 21.4, 31, 0]
+```
