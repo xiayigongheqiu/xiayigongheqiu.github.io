@@ -2,16 +2,16 @@
 layout: post
 title: "Simplex Algorithm"
 date: 2026-11-05
-last_modified_at: 2026-11-06
+last_modified_at: 2026-12-01
 ---
 
 <!--more-->
 
 $$
 \begin{aligned}
-\max \quad & Z = \mathbf{c}^T \mathbf{x} \\
-\text{s.t.} \quad & \mathbf{A}\mathbf{x} = \mathbf{b} \\
-& \mathbf{x}, \mathbf{b} \ge \mathbf{0}
+\max_{\bm{x}}\quad & \bm{c}^{\top}\bm{x} \\
+\text{s.t.}\quad & \bm{A}\bm{x}=\bm{b}, \\
+& \bm{x}\ge \bm{0}.
 \end{aligned}
 $$
 
@@ -30,7 +30,7 @@ c^T & 0
 $$
 
 其中
-- *max Z = cᵀx*为标准型
+- 目标函数及约束条件为标准型
 - A为标准型的约束系数矩阵（包括松弛变量系数、剩余变量系数和人工变量系数）
 - x为变量（包括松弛变量、剩余变量和人工变量）
 - B为由A中线性无关的分量所构成的矩阵（通常B=I）
