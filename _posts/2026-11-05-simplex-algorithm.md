@@ -9,9 +9,9 @@ last_modified_at: 2026-12-01
 
 $$
 \begin{aligned}
-\max_{\bm{x}}\quad & \bm{c}^{\top}\bm{x} \\
-\text{s.t.}\quad & \bm{A}\bm{x}=\bm{b}, \\
-& \bm{x}\ge \bm{0}.
+\max_{\mathbf{x}}\quad & \mathbf{c}^{\top}\mathbf{x} \\
+\text{s.t.}\quad & \mathbf{A}\mathbf{x}=\mathbf{b}, \\
+& \mathbf{x}\ge \mathbf{0}.
 \end{aligned}
 $$
 
