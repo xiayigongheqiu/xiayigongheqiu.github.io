@@ -2,7 +2,7 @@
 layout: post
 title: "The Study Plan (120203K)"
 date: 2026-08-16
-last_modified_at: 2026-11-16
+last_modified_at: 2026-12-04
 ---
 
 <!--more-->
@@ -12,14 +12,14 @@ last_modified_at: 2026-11-16
 |No.|Code|Courses|Other|
 |---|---|---|---|
 |1|15040|Xi Thoughts|*Exempted*[^1]|
-|2|15043|Modern Chinese History|Oct 2027|
-|3|15044|Marxism|Oct 2027|
-|4|13000|English|Apr/Oct 2027|
-|5|00160|Auditing|Apr 2027|
-|6|13683|Management|Apr 2027|
-|7|13887|Economics|Oct/Apr 2027|
+|2|15043|Modern Chinese History|2027-10|
+|3|15044|Marxism|2027-04|
+|4|13000|English|2027-10|
+|5|00160|Auditing|2027-04|
+|6|13683|Management|2027-10|
+|7|13887|Economics|2027-04|
 |8|13751|Acct Theory|*Passed*|
-|9|13140|Financial Acct|Apr 2027|
+|9|13140|Financial Acct|2027-04|
 |10|04184|Linear Algebra|*Passed*|
 |11|08119|Mgt Acct|*Passed*|
 |12|13752|Acct IS|*Passed*|
