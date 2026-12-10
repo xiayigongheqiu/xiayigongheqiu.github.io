@@ -7,8 +7,6 @@ last_modified_at: 2026-12-10
 
 <!--more-->
 
-# Personal Academic & Career Development Plan (MtF & ISTP-T Customized · Final v2)
-
 > **Note on MBTI**: MBTI (ISTP-T) serves only as a reference framework to understand energy allocation and behavioral patterns, assisting in task breakdown and emotion management. It is not an absolute label limiting personal growth.
 >
 > **v2 Revision Notes**: Re-aligned timeline based on **enrollment in Sept 2028** (3-year program, graduating June 2031); corrected the Autumn Recruitment anchor (main battlefield is Year 3 Fall); added the CPA Comprehensive Stage, English baseline, the dual CPA/CTA registration mechanism, and fallback plans.
