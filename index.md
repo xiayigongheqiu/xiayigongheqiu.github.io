@@ -21,7 +21,7 @@ I built this site to introduce myself and share my blog posts. Thanks for stoppi
 </ul>
 
 ## 🧩 Widgets
-- [数学符号转换器](/widgets/math-symbol-converter.html) — 把普通拉丁字母转换成 13 种 Unicode 数学字体（花体、哥特、双线体等）
+- [Math Symbol Converter](/widgets/math-symbol-converter.html) — <ruby>Convert plain Latin letters into 13 Unicode mathematical fonts (script, Fraktur, double-struck, etc.)<rt>把普通拉丁字母转换成 13 种 Unicode 数学字体（花体、哥特、双线体等）</rt></ruby>
 
 ## 🧧 <ruby>Spare some change? Buy me a coffee!<rt>如果有闲钱，欢迎请我喝杯赛博咖啡~</rt></ruby>
 <img src="/images/weixinzanshangma.png" 
