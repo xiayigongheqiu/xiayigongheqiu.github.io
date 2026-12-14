@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拉丁字母数学符号转换器</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: #f4f6f9; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+  .container { background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.08); padding: 28px; max-width: 780px; width: 100%; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  .subtitle { color: #666; font-size: 13px; margin-bottom: 18px; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 14px; }
+  textarea { width: 100%; height: 110px; border: 1px solid #d0d5dd; border-radius: 10px; padding: 12px; font-size: 18px; resize: vertical; font-family: "Segoe UI", "Microsoft YaHei", serif; }
+  textarea:focus, select:focus { outline: none; border-color: #4f7cff; box-shadow: 0 0 0 3px rgba(79,124,255,.15); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 6px; }
+  .control-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 180px; }
+  .control-group span { font-size: 12px; color: #666; }
+  select { width: 100%; padding: 10px 12px; border: 1px solid #d0d5dd; border-radius: 10px; font-size: 15px; background: #fff; }
+  button { padding: 10px 18px; border: none; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; transition: .15s; }
+  .copy-btn { background: #4f7cff; color: #fff; }
+  .copy-btn:hover { background: #3b64e0; }
+  .clear-btn { background: #eef1f6; color: #333; }
+  .clear-btn:hover { background: #dfe4ec; }
+  #output { background: #fafbfc; font-size: 20px; height: 130px; }
+  .hint { margin-top: 8px; font-size: 13px; color: #b26a00; min-height: 18px; }
+  .footnote { margin-top: 14px; font-size: 12px; color: #888; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>拉丁字母数学符号转换器</h1>
+  <p class="subtitle">输入普通拉丁字母，选择一种数学字体样式，自动转换为 Unicode 数学字母数字符号。</p>
+
+  <label for="input">输入区</label>
+  <textarea id="input" placeholder="例如：Hello world"></textarea>
+
+  <div class="controls">
+    <div class="control-group">
+      <span>字体样式</span>
+      <select id="style"></select>
+    </div>
+    <div class="control-group">
+      <span>花体缺失字母补位（仅花体有效）</span>
+      <select id="scriptFallback">
+        <option value="italic">斜体补位（如 F→𝐹, o→𝑜）</option>
+        <option value="letterlike">专用花体字符补位（如 F→ℱ, o→ℴ）</option>
+      </select>
+    </div>
+    <button class="copy-btn" id="copyBtn">复制结果</button>
+    <button class="clear-btn" id="clearBtn">清空</button>
+  </div>
+
+  <label for="output">输出区</label>
+  <textarea id="output" readonly placeholder="转换结果会显示在这里"></textarea>
+  <p class="hint" id="hint"></p>
+
+  <p class="footnote">
+    说明：仅转换英文字母 A–Z / a–z，数字、标点、空格等保持不变。<br>
+    Unicode 中部分字母缺失：斜体（Italic）缺少小写 h；花体（Script）缺少大写 B E F H I L M R 和小写 e g o；哥特体（Fraktur）缺少大写 C H I R Z；双线体（Double-struck）缺少大写 C H N P Q R Z。<br>
+    缺失字母自动补位：斜体 h 用 ℎ（U+210E）；哥特体用 ℭ ℌ ℑ ℜ ℨ；双线体用 ℂ ℍ ℕ ℙ ℚ ℝ ℤ；花体可在上方选择补位方式。
+  </p>
+</div>
+
+<script>
+const STYLES = [
+  { name: "加粗（Bold）", upper: 0x1D400, lower: 0x1D41A, fallbackKey: null },
+  { name: "斜体（Italic）", upper: 0x1D434, lower: 0x1D44E, fallbackKey: "italic" },
+  { name: "加粗斜体（Bold Italic）", upper: 0x1D468, lower: 0x1D482, fallbackKey: null },
+  { name: "花体（Script）", upper: 0x1D49C, lower: 0x1D4B6, fallbackKey: "script" },
+  { name: "加粗花体（Bold Script）", upper: 0x1D4D0, lower: 0x1D4EA, fallbackKey: null },
+  { name: "哥特体（Fraktur）", upper: 0x1D504, lower: 0x1D51E, fallbackKey: "fraktur" },
+  { name: "双线体（Double-struck）", upper: 0x1D538, lower: 0x1D552, fallbackKey: "doubleStruck" },
+  { name: "加粗哥特体（Bold Fraktur）", upper: 0x1D56C, lower: 0x1D586, fallbackKey: null },
+  { name: "无衬线体（Sans-serif）", upper: 0x1D5A0, lower: 0x1D5BA, fallbackKey: null },
+  { name: "无衬线加粗（Sans-serif Bold）", upper: 0x1D5D4, lower: 0x1D5EE, fallbackKey: null },
+  { name: "无衬线斜体（Sans-serif Italic）", upper: 0x1D608, lower: 0x1D622, fallbackKey: null },
+  { name: "无衬线加粗斜体（Sans-serif Bold Italic）", upper: 0x1D63C, lower: 0x1D656, fallbackKey: null },
+  { name: "等宽体（Monospace）", upper: 0x1D670, lower: 0x1D68A, fallbackKey: null }
+];
+
+// 缺失字母补位表
+const ITALIC_FALLBACK = { h: 0x210E };
+const SCRIPT_FALLBACK_ITALIC = {
+  B: 0x1D435, E: 0x1D438, F: 0x1D439, H: 0x1D43B, I: 0x1D43C,
+  L: 0x1D43F, M: 0x1D440, R: 0x1D445,
+  e: 0x1D452, g: 0x1D454, o: 0x1D45C
+};
+const SCRIPT_FALLBACK_LETTERLIKE = {
+  B: 0x212C, E: 0x2130, F: 0x2131, H: 0x210B, I: 0x2110,
+  L: 0x2112, M: 0x2133, R: 0x211B,
+  e: 0x212F, g: 0x210A, o: 0x2134
+};
+const FRAKTUR_FALLBACK = { C: 0x212D, H: 0x210C, I: 0x2111, R: 0x211C, Z: 0x2128 };
+const DOUBLE_STRUCK_FALLBACK = { C: 0x2102, H: 0x210D, N: 0x2115, P: 0x2119, Q: 0x211A, R: 0x211D, Z: 0x2124 };
+
+const select = document.getElementById("style");
+const scriptFallback = document.getElementById("scriptFallback");
+const input = document.getElementById("input");
+const output = document.getElementById("output");
+const hint = document.getElementById("hint");
+const copyBtn = document.getElementById("copyBtn");
+const clearBtn = document.getElementById("clearBtn");
+
+STYLES.forEach((s, i) => {
+  const opt = document.createElement("option");
+  opt.value = i;
+  opt.textContent = s.name;
+  select.appendChild(opt);
+});
+
+function getFallbackCode(style, ch) {
+  if (!style.fallbackKey) return null;
+  if (style.fallbackKey === "italic") return ITALIC_FALLBACK[ch] ?? null;
+  if (style.fallbackKey === "script") {
+    const table = scriptFallback.value === "letterlike" ? SCRIPT_FALLBACK_LETTERLIKE : SCRIPT_FALLBACK_ITALIC;
+    return table[ch] ?? null;
+  }
+  if (style.fallbackKey === "fraktur") return FRAKTUR_FALLBACK[ch] ?? null;
+  if (style.fallbackKey === "doubleStruck") return DOUBLE_STRUCK_FALLBACK[ch] ?? null;
+  return null;
+}
+
+function convert(text, style) {
+  let result = "";
+  let substituted = new Set();
+  for (const ch of text) {
+    const code = ch.codePointAt(0);
+    if (code >= 65 && code <= 90) {
+      const fallback = getFallbackCode(style, ch);
+      if (fallback !== null) {
+        result += String.fromCodePoint(fallback);
+        substituted.add(ch);
+      } else {
+        result += String.fromCodePoint(style.upper + (code - 65));
+      }
+    } else if (code >= 97 && code <= 122) {
+      const fallback = getFallbackCode(style, ch);
+      if (fallback !== null) {
+        result += String.fromCodePoint(fallback);
+        substituted.add(ch);
+      } else {
+        result += String.fromCodePoint(style.lower + (code - 97));
+      }
+    } else {
+      result += ch;
+    }
+  }
+  if (substituted.size > 0) {
+    hint.textContent = "当前样式缺少字母 " + [...substituted].sort().join("、") + "，已自动补位。";
+  } else {
+    hint.textContent = "";
+  }
+  return result;
+}
+
+function update() {
+  const style = STYLES[Number(select.value)];
+  output.value = convert(input.value, style);
+}
+
+input.addEventListener("input", update);
+select.addEventListener("change", update);
+scriptFallback.addEventListener("change", update);
+
+copyBtn.addEventListener("click", async () => {
+  if (!output.value) return;
+  try {
+    await navigator.clipboard.writeText(output.value);
+  } catch (e) {
+    output.select();
+    document.execCommand("copy");
+  }
+  copyBtn.textContent = "已复制 ✓";
+  setTimeout(() => (copyBtn.textContent = "复制结果"), 1500);
+});
+
+clearBtn.addEventListener("click", () => {
+  input.value = "";
+  output.value = "";
+  hint.textContent = "";
+  input.focus();
+});
+
+input.value = "Hello world";
+update();
+</script>
+</body>
+</html>
