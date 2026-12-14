@@ -2,7 +2,7 @@
 layout: post
 title: "Personal Academic & Career Development Plan"
 date: 2026-12-10
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-14
 ---
 
 <!--more-->
@@ -16,7 +16,7 @@ last_modified_at: 2026-12-10
 - **Traits**: MtF, ISTP-T (Logical and pragmatic, excels at troubleshooting and data analysis, extremely averse to meaningless repetitive processes and emotional labor).
 - **Background**: Undergraduate degree in Accounting.
 - **Long-term Vision**: Build a composite skill moat of "financial data dissection + tax compliance + economic law". Route = **Academic Master's in Business Administration + CPA or CTA (prioritizing Management Accounting over Financial Accounting) + LGBTQ+ Support**. Primary career: **Management Accounting/Financial Planning & Analysis (FP&A/Finance BP)**; secondary: Tax Compliance. Side hustle: Pure text/chart-based financial pitfall-avoidance guides and pragmatic support for sexual minorities (e.g., ID & social security/financial planning, workplace survival checklists).
-- **Academic Goal**: Master of Management (120200, Accounting related) at the Business School of University of Jinan. Enrolled Sept 2028, expected graduation June 2031 (subject to the actual curriculum; if 2.5 years, shift the entire timeline forward by half a year).
+- **Academic Goal**: Master of Management (120200, <ruby>Accounting<rt>120201</rt></ruby> related) at the Business School of University of Jinan. Enrolled Sept 2028, expected graduation June 2031 (subject to the actual curriculum; if 2.5 years, shift the entire timeline forward by half a year).
 - **Certification Route**: **CPA as the primary goal, CTA as an equivalent fallback and safety net**. Pass whatever is achievable to avoid the "must-have-both" internal friction. Note: CPA certification = 6 Professional subjects + **Comprehensive Stage**.
 - **Hardcore Tool Stack**: Advanced Excel (Power Query/Pivot), at least one BI tool (Power BI / Tableau), basic SQL (practice on Nowcoder). The "second face" for financial analysis roles.
 - **English Baseline (New)**: CET-6 550+; read English financial reports/10-K for 20 mins daily (feeds side hustle material); able to explain a business analysis clearly in English during interviews. The implicit threshold for foreign enterprise FP&A.
