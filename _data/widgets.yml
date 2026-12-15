@@ -4,7 +4,7 @@
   ruby: "数学符号转换器"
   link: /widgets/math-symbol-converter.html
   description: "Convert plain Latin letters into 13 Unicode mathematical fonts (script, Fraktur, double-struck, etc.)"
-  date: 2026-08-12
+  date: 2026-12-15
 
 - name: "Static QR Code Generator"
   ruby: "大容量静态二维码生成器"
