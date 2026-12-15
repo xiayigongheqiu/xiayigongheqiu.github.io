@@ -1,0 +1,166 @@
+<!-- 首页名片卡片：内容在 _data/profile.yml 中编辑 -->
+<div class="profile-card" id="profile-card">
+  <div class="pc-main">
+    <img class="pc-avatar" src="{{ site.data.profile.avatar | relative_url }}" alt="avatar">
+    <div class="pc-body">
+      <div class="pc-namerow">
+        <span class="pc-name">{{ site.data.profile.name }}</span>
+        <span class="pc-handle">{{ site.data.profile.handle }}</span>
+      </div>
+      <div class="pc-badges">
+        {%- for b in site.data.profile.badges -%}
+          <span class="pc-badge">{{ b }}</span>
+        {%- endfor -%}
+      </div>
+      <div class="pc-meta">
+        📍 {{ site.data.profile.location }} · 🔗 <a href="{{ site.data.profile.link }}">{{ site.data.profile.link | remove: "https://" | remove: "http://" }}</a>
+      </div>
+    </div>
+    <button class="pc-save" id="pc-save-btn" type="button">💾 保存为图片</button>
+  </div>
+  <div class="pc-png-wrap hidden" id="pc-png-wrap">
+    <img id="pc-png" alt="名片图片（长按可保存）">
+    <div class="pc-png-hint">↑ 长按上方图片即可保存为 PNG</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var DATA = {
+    name: {{ site.data.profile.name | jsonify }},
+    handle: {{ site.data.profile.handle | jsonify }},
+    badges: {{ site.data.profile.badges | jsonify }},
+    location: {{ site.data.profile.location | jsonify }},
+    link: {{ site.data.profile.link | jsonify }},
+    avatar: {{ site.data.profile.avatar | relative_url | jsonify }}
+  };
+
+  var W = 800, H = 400, SCALE = 2;
+  var FONT = '-apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function draw(avatarImg) {
+    var canvas = document.createElement('canvas');
+    canvas.width = W * SCALE;
+    canvas.height = H * SCALE;
+    var ctx = canvas.getContext('2d');
+    ctx.scale(SCALE, SCALE);
+
+    // 背景
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    // 底部旗色条纹
+    var colors = ['#5bcefa', '#f5a9b8', '#ffffff', '#f5a9b8', '#5bcefa'];
+    for (var i = 0; i < 5; i++) {
+      ctx.fillStyle = colors[i];
+      ctx.fillRect(W * i / 5, H - 10, W / 5, 10);
+    }
+
+    // 头像（方形圆角）
+    if (avatarImg) {
+      ctx.save();
+      roundRect(ctx, 40, 40, 112, 112, 20);
+      ctx.clip();
+      ctx.drawImage(avatarImg, 40, 40, 112, 112);
+      ctx.restore();
+      ctx.strokeStyle = '#f5a9b8';
+      ctx.lineWidth = 3;
+      roundRect(ctx, 40, 40, 112, 112, 20);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#5bcefa';
+      roundRect(ctx, 40, 40, 112, 112, 20);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 56px ' + FONT;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('X', 96, 100);
+    }
+
+    // 姓名与 handle
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#2f6fb2';
+    ctx.font = 'bold 34px ' + FONT;
+    ctx.fillText(DATA.name, 176, 84);
+    ctx.fillStyle = '#6b7280';
+    ctx.font = '22px ' + FONT;
+    ctx.fillText(DATA.handle, 176, 112);
+
+    // 标签徽章
+    var x = 176, y = 148;
+    var maxW = W - 176 - 40;
+    ctx.font = '20px ' + FONT;
+    DATA.badges.forEach(function (b, idx) {
+      var cw = ctx.measureText(b).width + 28;
+      var ch = 38;
+      if (x + cw > 176 + maxW) {
+        x = 176;
+        y += ch + 12;
+      }
+      ctx.fillStyle = (idx % 2 === 0) ? '#eef4fb' : '#fdf1f6';
+      roundRect(ctx, x, y, cw, ch, 19);
+      ctx.fill();
+      ctx.strokeStyle = (idx % 2 === 0) ? '#5bcefa' : '#f5a9b8';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, x, y, cw, ch, 19);
+      ctx.stroke();
+      ctx.fillStyle = (idx % 2 === 0) ? '#2f6fb2' : '#b04a75';
+      ctx.fillText(b, x + 14, y + 26);
+      x += cw + 10;
+    });
+
+    // 位置与链接
+    ctx.fillStyle = '#6b7280';
+    ctx.font = '20px ' + FONT;
+    ctx.fillText('📍 ' + DATA.location + '  ·  🔗 ' + DATA.link.replace(/^https?:\/\//, ''), 176, y + 76);
+
+    // 右下角署名
+    ctx.fillStyle = '#9aa0ab';
+    ctx.font = '16px ' + FONT;
+    ctx.textAlign = 'right';
+    ctx.fillText(DATA.link.replace(/^https?:\/\//, ''), W - 24, H - 30);
+
+    // 边框（压过底部条纹）
+    ctx.strokeStyle = '#e5e7eb';
+    ctx.lineWidth = 2;
+    roundRect(ctx, 1, 1, W - 2, H - 2, 18);
+    ctx.stroke();
+
+    return canvas.toDataURL('image/png');
+  }
+
+  var pngEl = document.getElementById('pc-png');
+  var wrapEl = document.getElementById('pc-png-wrap');
+  var avatar = new Image();
+  avatar.onload = function () {
+    pngEl.src = draw(avatar);
+    wrapEl.classList.remove('hidden');
+  };
+  avatar.onerror = function () {
+    pngEl.src = draw(null);
+    wrapEl.classList.remove('hidden');
+  };
+  avatar.src = DATA.avatar;
+
+  document.getElementById('pc-save-btn').addEventListener('click', function () {
+    if (!pngEl.src) return;
+    var a = document.createElement('a');
+    a.download = 'xiuqiu-profile-card.png';
+    a.href = pngEl.src;
+    a.click();
+    wrapEl.classList.remove('hidden');
+  });
+})();
+</script>

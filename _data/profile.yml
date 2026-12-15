@@ -1,0 +1,12 @@
+# 首页名片数据：直接在 GitHub 上编辑这个文件即可改名片内容
+avatar: /images/avatar.png          # 方形头像图片路径（替换 images/avatar.png 换头像）
+name: "Xiāqiú"                      # 显示名
+handle: "@XiaYiGongHeQiu"           # 账号 handle
+badges:                             # 标签式简介，可任意增删
+  - "MtF"
+  - "business student"
+  - "Accounting Professional Qualification"
+  - "Esperantisto"
+  - "vibe coding"
+location: "Shandong, China"         # 所在地
+link: "https://xiayigongheqiu.github.io"   # 主页链接

@@ -2,7 +2,7 @@
 layout: post
 title: "The Study Plan (120203K)"
 date: 2026-08-16
-tags: [学习计划, 会计]
+tags: [计划]
 last_modified_at: 2026-12-04
 ---
 

@@ -2,7 +2,7 @@
 layout: post
 title: "Personal Academic & Career Development Plan"
 date: 2026-12-10
-tags: [个人规划, 考研]
+tags: [计划]
 last_modified_at: 2026-12-14
 ---
 

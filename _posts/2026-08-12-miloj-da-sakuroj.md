@@ -2,7 +2,7 @@
 layout: post
 title: "「千本桜（世界语版）～Miloj da Sakuroj」歌词"
 date: 2026-08-12
-tags: [世界语]
+tags: [语言]
 ---
 
 <!--more-->
