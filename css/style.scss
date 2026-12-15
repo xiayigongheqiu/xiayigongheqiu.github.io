@@ -1,0 +1,512 @@
+---
+---
+
+@import "normalize";
+@import "rouge-github";
+
+/* ============================================================
+   🏳️‍⚧️ Xiāqiú 主题 —— 蓝 / 粉 / 白 · 简约 · 支持深色模式
+   基于 Architect 主题框架（本地化改造）
+   ============================================================ */
+
+/* ---------- 配色变量 ---------- */
+:root {
+  --bg: #ffffff;
+  --header-bg: #ffffff;
+  --bg-soft: #f5f7fa;
+  --text: #2b2b2e;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --link: #2f6fb2;
+  --link-hover: #b04a75;
+  --flag-blue: #5bcefa;
+  --flag-pink: #f5a9b8;
+  --btn-bg: #2f6fb2;
+  --btn-text: #ffffff;
+  --btn-hover: #b04a75;
+  --btn-hover-text: #ffffff;
+  --code-bg: #f2f6fb;
+  --code-border: #dbe7f3;
+  --code-text: #24292f;
+  --quote-border: #f5a9b8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181c;
+    --header-bg: #141519;
+    --bg-soft: #1f2229;
+    --text: #e9e9ee;
+    --text-muted: #9aa0ab;
+    --border: #343844;
+    --link: #7fc4f5;
+    --link-hover: #f7b8cb;
+    --btn-bg: #7fc4f5;
+    --btn-text: #101319;
+    --btn-hover: #f7b8cb;
+    --btn-hover-text: #101319;
+    --code-bg: #21242c;
+    --code-border: #343844;
+    --code-text: #e9e9ee;
+    --quote-border: #f5a9b8;
+  }
+}
+
+/* ---------- 基础 ---------- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--link-hover);
+}
+
+::selection {
+  background: var(--flag-pink);
+  color: #1a1a1a;
+}
+
+rt {
+  font-size: 0.62em;
+  color: var(--text-muted);
+}
+
+/* ---------- 顶部旗色条纹 ---------- */
+#flag-stripe {
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--flag-blue) 0%, var(--flag-blue) 20%,
+    var(--flag-pink) 20%, var(--flag-pink) 40%,
+    #ffffff 40%, #ffffff 60%,
+    var(--flag-pink) 60%, var(--flag-pink) 80%,
+    var(--flag-blue) 80%, var(--flag-blue) 100%);
+}
+
+/* ---------- 头部 ---------- */
+header {
+  padding-top: 40px;
+  padding-bottom: 40px;
+  background: var(--header-bg);
+  border-bottom: solid 1px var(--border);
+}
+
+header h1 {
+  width: 560px;
+  margin: 0 0 0.2em;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--link);
+}
+header h1 a {
+  color: inherit;
+}
+header h1 a:hover {
+  color: var(--link-hover);
+}
+
+header h2 {
+  width: 560px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.inner {
+  position: relative;
+  width: 940px;
+  margin: 0 auto;
+}
+
+header a.button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-block;
+  padding: 12px 20px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border-radius: 10px;
+}
+header a.button small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+header a.button:hover {
+  color: var(--btn-hover-text);
+  background: var(--btn-hover);
+}
+
+/* ---------- 导航栏 ---------- */
+header nav {
+  margin-top: 30px;
+  padding-top: 12px;
+  border-top: solid 1px var(--border);
+}
+header nav a {
+  display: inline-block;
+  margin-right: 30px;
+  padding-bottom: 3px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+}
+header nav a:hover {
+  color: var(--link-hover);
+  border-bottom-color: var(--flag-pink);
+}
+header nav a.active {
+  color: var(--link);
+  border-bottom-color: var(--link);
+}
+
+/* ---------- 内容区 ---------- */
+#content-wrapper {
+  padding-top: 30px;
+}
+
+#main-content {
+  float: left;
+  width: 690px;
+}
+
+#main-content img {
+  max-width: 100%;
+}
+
+aside#sidebar {
+  float: right;
+  width: 200px;
+  padding-left: 20px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  border-left: solid 1px var(--border);
+}
+aside#sidebar p {
+  margin-bottom: 12px;
+}
+.social-title {
+  font-weight: 600;
+  color: var(--text);
+}
+ul.social-links {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 16px;
+}
+ul.social-links li {
+  margin-bottom: 4px;
+}
+aside#sidebar .footnote {
+  font-size: 11px;
+}
+
+.clearfix:after {
+  content: "";
+  display: block;
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+
+/* ---------- 标题（保留 Architect 的 / // /// 前缀） ---------- */
+#main-content h1,
+#main-content h2,
+#main-content h3,
+#main-content h4,
+#main-content h5,
+#main-content h6 {
+  color: var(--text);
+}
+
+#main-content h1 {
+  margin-top: 0;
+  margin-bottom: 0.4em;
+  font-size: 2.4em;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+#main-content h1:before {
+  padding-right: 0.3em;
+  margin-left: -0.9em;
+  color: var(--flag-blue);
+  content: "/";
+}
+
+#main-content h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+#main-content h2:before {
+  padding-right: 0.3em;
+  margin-left: -1.5em;
+  color: var(--flag-blue);
+  content: "//";
+}
+
+#main-content h3 {
+  margin-top: 24px;
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+#main-content h3:before {
+  padding-right: 0.3em;
+  margin-left: -2em;
+  color: var(--flag-blue);
+  content: "///";
+}
+
+#main-content h4 {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+#main-content h4:before {
+  padding-right: 0.3em;
+  margin-left: -2.8em;
+  color: var(--flag-blue);
+  content: "////";
+}
+
+#main-content h5 {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+#main-content h5:before {
+  padding-right: 0.3em;
+  margin-left: -3.2em;
+  color: var(--flag-blue);
+  content: "/////";
+}
+
+#main-content h6 {
+  margin-bottom: 8px;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+#main-content h6:before {
+  padding-right: 0.3em;
+  margin-left: -3.7em;
+  color: var(--flag-blue);
+  content: "//////";
+}
+
+/* ---------- 正文元素 ---------- */
+p {
+  margin-bottom: 20px;
+}
+
+blockquote {
+  padding: 0 0 0 16px;
+  margin-bottom: 20px;
+  border-left: 6px solid var(--quote-border);
+  color: var(--text-muted);
+}
+
+ul,
+ol,
+dl {
+  margin-bottom: 20px;
+}
+
+ul {
+  list-style-position: inside;
+  list-style: disc;
+  padding-left: 20px;
+}
+
+ol {
+  list-style-position: inside;
+  list-style: decimal;
+  padding-left: 20px;
+}
+
+hr {
+  height: 0;
+  margin: 1.5em 0;
+  border: 0;
+  border-top: solid 1px var(--border);
+}
+
+table {
+  width: 100%;
+  border: 1px solid var(--border);
+}
+
+th {
+  font-weight: 600;
+  background: var(--bg-soft);
+}
+
+th,
+td {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, Menlo, monospace;
+  font-size: 13px;
+  color: var(--code-text);
+}
+
+code {
+  padding: 2px 5px;
+  background-color: var(--code-bg);
+  border: solid 1px var(--code-border);
+  border-radius: 4px;
+}
+
+pre {
+  padding: 16px;
+  overflow: auto;
+  background: var(--code-bg);
+  border: solid 1px var(--code-border);
+  border-radius: 8px;
+}
+pre code {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+/* ---------- Widgets 列表 ---------- */
+ul.widget-list {
+  list-style: none;
+  padding-left: 0;
+}
+ul.widget-list > li {
+  margin-bottom: 28px;
+}
+ul.widget-list h2 {
+  margin-bottom: 4px;
+}
+ul.widget-list p {
+  margin-bottom: 6px;
+}
+.widget-date {
+  font-size: 0.85em;
+  color: var(--text-muted);
+}
+.last-modified {
+  color: var(--text-muted);
+  font-size: 0.9em;
+  margin-bottom: 20px;
+}
+
+/* ---------- 深色模式：代码高亮配色 ---------- */
+@media (prefers-color-scheme: dark) {
+  .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp { color: #8b949e; }
+  .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt { color: #f7b8cb; }
+  .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx { color: #a5d6ff; }
+  .highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo { color: #79c0ff; }
+  .highlight .nc, .highlight .nf, .highlight .nn { color: #d2a8ff; }
+  .highlight .o, .highlight .p { color: #9aa0ab; }
+  .highlight .na, .highlight .nb, .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi { color: #79c0ff; }
+  .highlight .err { color: #ff6b6b; }
+}
+
+/* ---------- 响应式 ---------- */
+@media only screen and (min-width: 768px) and (max-width: 959px) {
+  .inner {
+    width: 740px;
+  }
+  header h1,
+  header h2 {
+    width: 380px;
+  }
+  header h1 {
+    font-size: 48px;
+  }
+  #main-content {
+    width: 490px;
+  }
+  #main-content h1:before,
+  #main-content h2:before,
+  #main-content h3:before,
+  #main-content h4:before,
+  #main-content h5:before,
+  #main-content h6:before {
+    padding-right: 0;
+    margin-left: 0;
+    content: none;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .inner {
+    width: 93%;
+  }
+  header {
+    padding: 20px 0;
+  }
+  header h1,
+  header h2 {
+    width: 100%;
+  }
+  header h1 {
+    font-size: 34px;
+  }
+  header h2 {
+    font-size: 18px;
+  }
+  header a.button {
+    position: relative;
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px 14px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  header nav a {
+    margin-right: 18px;
+  }
+  #main-content,
+  aside#sidebar {
+    float: none;
+    width: 100%;
+  }
+  aside#sidebar {
+    padding: 16px 0 0;
+    margin-top: 24px;
+    border-left: none;
+    border-top: solid 1px var(--border);
+  }
+  #main-content h1:before,
+  #main-content h2:before,
+  #main-content h3:before,
+  #main-content h4:before,
+  #main-content h5:before,
+  #main-content h6:before {
+    padding-right: 0;
+    margin-left: 0;
+    content: none;
+  }
+}
