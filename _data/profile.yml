@@ -1,0 +1,9 @@
+# 首页名片数据：在 GitHub 上直接编辑这个文件即可改名片内容
+#
+# 标签语法：用半角竖线 | 把每个标签前后包起来，竖线之间可以留空格。
+# 例如： tags: "|MtF| |business student| |Esperantisto|"
+# 程序会自动忽略空项，所以竖线连续出现也不影响。
+name: "Xiāqiú"                         # 名称（中英文不限）
+handle: "@XiaYiGongHeQiu"              # 可选：名称旁的账号 handle；不需要请留空 ""
+tags: "|MtF| |business student| |Accounting Professional Qualification| |Esperantisto| |vibe coding|"
+contact: "📧 hi@xiayigongheqiu.me · 🔗 xiayigongheqiu.github.io · 📍 Shandong, China"
