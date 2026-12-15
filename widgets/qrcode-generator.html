@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大容量静态二维码生成器</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f7fa;
+      --text: #2b2b2e;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --link: #2f6fb2;
+      --link-hover: #b04a75;
+      --flag-blue: #5bcefa;
+      --flag-pink: #f5a9b8;
+      --btn-bg: #2f6fb2;
+      --btn-text: #ffffff;
+      --btn-hover: #b04a75;
+      --btn2-bg: #eef1f6;
+      --btn2-text: #333333;
+      --warn-bg: #fff7ed;
+      --warn-border: #fed7aa;
+      --warn-text: #9a3412;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17181c;
+        --bg-soft: #21242c;
+        --text: #e9e9ee;
+        --muted: #9aa0ab;
+        --border: #343844;
+        --link: #7fc4f5;
+        --link-hover: #f7b8cb;
+        --btn-bg: #7fc4f5;
+        --btn-text: #101319;
+        --btn-hover: #f7b8cb;
+        --btn2-bg: #2a2d36;
+        --btn2-text: #e9e9ee;
+        --warn-bg: #2b2117;
+        --warn-border: #7c5a2b;
+        --warn-text: #f0b87e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .flag-stripe {
+      height: 5px;
+      margin: -32px -20px 28px;
+      background: linear-gradient(90deg,
+        var(--flag-blue) 0%, var(--flag-blue) 20%,
+        var(--flag-pink) 20%, var(--flag-pink) 40%,
+        #ffffff 40%, #ffffff 60%,
+        var(--flag-pink) 60%, var(--flag-pink) 80%,
+        var(--flag-blue) 80%, var(--flag-blue) 100%);
+    }
+    .back { font-size: 14px; margin-bottom: 14px; }
+    .back a { color: var(--link); text-decoration: none; }
+    .back a:hover { color: var(--link-hover); }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+    textarea:focus { outline: 2px solid var(--link); border-color: transparent; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 16px 0;
+    }
+    label { font-size: 13px; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    select, button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button#generate-btn {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      font-weight: 500;
+    }
+    button#generate-btn:hover { background: var(--btn-hover); }
+    button#download-btn {
+      background: var(--btn2-bg);
+      color: var(--btn2-text);
+      font-weight: 500;
+    }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .stats {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 16px;
+      padding: 10px 12px;
+      background: var(--bg-soft);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .stats.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    #qr-container {
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+      /* 二维码必须保持黑码白底以保证扫码对比度，深浅模式下都不变 */
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      min-height: 240px;
+      align-items: center;
+    }
+    #qr-canvas { max-width: 100%; height: auto; }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="flag-stripe"></div>
+<p class="back"><a href="https://xiayigongheqiu.github.io/">← 返回虾球's Website</a></p>
+
+<h1>大容量静态二维码生成器</h1>
+<p class="subtitle">内容直接编码进图案，不依赖任何服务器，网站下线后仍可读取。</p>
+
+<textarea id="text-input" placeholder="输入要编码的文本（支持中文、换行）。要测试大容量，可以粘贴一段长文本…"></textarea>
+
+<div class="controls">
+  <label>
+    纠错等级
+    <select id="ecc-select">
+      <option value="L">L（容量最大，纠错约7%）</option>
+      <option value="M" selected>M（默认，纠错约15%）</option>
+      <option value="Q">Q（纠错约25%）</option>
+      <option value="H">H（纠错约30%，适合中间放logo）</option>
+    </select>
+  </label>
+  <label>
+    版本策略
+    <select id="version-select">
+      <option value="auto" selected>自动选择最小版本</option>
+      <option value="40">强制 Version 40（最大容量）</option>
+    </select>
+  </label>
+  <button id="generate-btn">生成二维码</button>
+  <button id="download-btn" disabled>下载 PNG</button>
+</div>
+
+<div id="stats" class="stats">输入文本后点击“生成二维码”。</div>
+
+<div id="qr-container">
+  <canvas id="qr-canvas"></canvas>
+</div>
+
+<p class="hint">
+  原理说明：Version 40 + L 级 + Byte 模式下，理论最大容量约 2953 字节。中文 UTF-8 每个字占 3 字节，因此纯中文约 984 字。内容越接近上限，图案越密集，普通手机摄像头可能无法稳定识别——这是物理限制，不是代码问题。
+  本页使用的 qrcode-encoder 库已本地化（assets/vendor/），无需任何 CDN，可离线使用。
+</p>
+
+<script src="../assets/vendor/qrcode-encoder/qrcode-encoder.iife.js"></script>
+<script>
+(function () {
+  const textInput = document.getElementById('text-input');
+  const eccSelect = document.getElementById('ecc-select');
+  const versionSelect = document.getElementById('version-select');
+  const generateBtn = document.getElementById('generate-btn');
+  const downloadBtn = document.getElementById('download-btn');
+  const qrCanvas = document.getElementById('qr-canvas');
+  const statsEl = document.getElementById('stats');
+
+  let lastModules = null;
+
+  function byteLength(str) {
+    return new TextEncoder().encode(str).length;
+  }
+
+  function render() {
+    const text = textInput.value;
+    const ecc = eccSelect.value;
+
+    if (!text) {
+      statsEl.textContent = '输入文本后点击“生成二维码”。';
+      statsEl.classList.remove('warn');
+      const ctx = qrCanvas.getContext('2d');
+      ctx.clearRect(0, 0, qrCanvas.width, qrCanvas.height);
+      downloadBtn.disabled = true;
+      return;
+    }
+
+    const options = { errorCorrection: ecc };
+    if (versionSelect.value !== 'auto') {
+      options.minVersion = Number(versionSelect.value);
+    }
+
+    let modules;
+    try {
+      modules = QRCodeEncoder.encode(text, options);
+    } catch (e) {
+      statsEl.textContent = '编码失败：' + e.message;
+      statsEl.classList.add('warn');
+      return;
+    }
+
+    lastModules = modules;
+    const moduleCount = modules.length;
+    const bytes = byteLength(text);
+
+    // 估算当前配置下的最大容量，用于提示
+    // V40 L Byte 理论最大 2953 字节；M 级约 2331 字节；Q 级约 1663 字节；H 级约 1273 字节
+    const maxBytesMap = { L: 2953, M: 2331, Q: 1663, H: 1273 };
+    const maxBytes = maxBytesMap[ecc] || 2953;
+    const ratio = bytes / maxBytes;
+
+    let warnClass = '';
+    let note = '';
+    if (moduleCount >= 150 && versionSelect.value === 'auto') {
+      note = ' 当前已自动选用高版本，图案较密；若手机扫不出，可尝试降低纠错等级或缩短内容。';
+    }
+    if (ratio > 0.8) {
+      warnClass = 'warn';
+      note = ' 内容已接近当前纠错等级的理论上限，普通手机摄像头可能无法完整识别。';
+    }
+
+    statsEl.className = 'stats' + (warnClass ? ' ' + warnClass : '');
+    statsEl.textContent =
+      `字节数：${bytes} / 约 ${maxBytes} 上限（${(ratio * 100).toFixed(1)}%）` +
+      ` · 码元尺寸：${moduleCount}×${moduleCount}` +
+      note;
+
+    // 渲染到 Canvas，moduleSize 取一个较大值保证清晰度
+    const moduleSize = Math.max(4, Math.floor(600 / moduleCount));
+    QRCodeEncoder.toCanvas(modules, qrCanvas, {
+      moduleSize: moduleSize,
+      quietZone: 4,
+      foreground: '#000000',
+      background: '#ffffff',
+    });
+
+    downloadBtn.disabled = false;
+  }
+
+  generateBtn.addEventListener('click', render);
+
+  // 切换选项时自动重新生成（如果已有内容）
+  eccSelect.addEventListener('change', () => { if (textInput.value) render(); });
+  versionSelect.addEventListener('change', () => { if (textInput.value) render(); });
+
+  downloadBtn.addEventListener('click', () => {
+    if (!lastModules) return;
+    const link = document.createElement('a');
+    link.download = 'qrcode-large.png';
+    link.href = qrCanvas.toDataURL('image/png');
+    link.click();
+  });
+
+  // 可选：输入时自动生成（大文本可能稍卡，可去掉防抖）
+  let timer;
+  textInput.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (textInput.value) render(); }, 400);
+  });
+})();
+</script>
+</body>
+</html>

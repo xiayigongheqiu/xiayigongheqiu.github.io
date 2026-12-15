@@ -1,11 +1,10 @@
-remote_theme: pages-themes/architect@v0.2.0
 plugins:
-- jekyll-remote-theme # add this line to the plugins list if you already have one
 - jekyll-seo-tag
 
 title: Xiāqiú's Website
 description: Welcome to Xiāqiú's website
 url: "https://xiayigongheqiu.github.io"
+lang: zh-CN
 author: "Xiayigongheqiu"
 
 show_downloads: false

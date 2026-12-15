@@ -4,7 +4,7 @@ layout: default
 
 <!-- 在文章正文上方插入更新时间 -->
 {%- if page.last_modified_at -%}
-  <p style="color: #586069; font-size: 0.9em; margin-bottom: 20px;">
+  <p class="last-modified">
     最后更新于：{{ page.last_modified_at | date: "%Y-%m-%d" }}
   </p>
 {%- endif -%}
@@ -39,6 +39,6 @@ layout: default
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
   mermaid.initialize({ 
     startOnLoad: true, 
-    theme: 'default'
+    theme: (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'default'
   });
 </script>

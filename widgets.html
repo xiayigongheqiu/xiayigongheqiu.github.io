@@ -1,0 +1,25 @@
+---
+layout: default
+title: Widgets
+---
+<h1>全部 Widgets</h1>
+<p>本站所有小工具，按加入时间倒序排列。最新的 3 个会同时展示在<a href="/">首页</a>。</p>
+
+{% assign widgets = site.data.widgets | sort: "date" | reverse %}
+<ul class="widget-list">
+  {% for w in widgets %}
+    <li>
+      <h2>
+        <a href="{{ w.link }}">
+          {%- if w.ruby -%}
+            <ruby>{{ w.name }}<rt>{{ w.ruby }}</rt></ruby>
+          {%- else -%}
+            {{ w.name }}
+          {%- endif -%}
+        </a>
+      </h2>
+      <p>{{ w.description }}</p>
+      <p class="widget-date">加入于 {{ w.date | date: "%Y-%m-%d" }}</p>
+    </li>
+  {% endfor %}
+</ul>

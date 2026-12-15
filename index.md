@@ -1,5 +1,5 @@
 ---
-title: 虾球's Website
+title: Xiāqiú's Website
 ---
 
 ## 🏳️‍⚧️ About Me
@@ -20,8 +20,22 @@ I built this site to introduce myself and share my blog posts. Thanks for stoppi
   {% endfor %}
 </ul>
 
-## 🧩 Widgets
-- <ruby>[Math Symbol Converter](/widgets/math-symbol-converter.html)<rt>数学符号转换器</rt></ruby> — Convert plain Latin letters into 13 Unicode mathematical fonts (script, Fraktur, double-struck, etc.)
+## 🧩 [Widgets](/widgets.html)
+### Recent Widgets
+
+{% assign widgets = site.data.widgets | sort: "date" | reverse %}
+<ul>
+  {% for w in widgets limit:3 %}
+    <li>
+      {%- if w.ruby -%}
+        <ruby><a href="{{ w.link }}">{{ w.name }}</a><rt>{{ w.ruby }}</rt></ruby>
+      {%- else -%}
+        <a href="{{ w.link }}">{{ w.name }}</a>
+      {%- endif -%}
+       — {{ w.description }}
+    </li>
+  {% endfor %}
+</ul>
 
 ## 🧧 <ruby>Spare some change? Buy me a coffee!<rt>如果有闲钱，欢迎请我喝杯赛博咖啡~</rt></ruby>
 <img src="/images/weixinzanshangma.png" 

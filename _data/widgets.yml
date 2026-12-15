@@ -1,0 +1,13 @@
+# Widgets 注册表：新增 widget 时，把 HTML 文件放进 /widgets/，再在此登记一行。
+# 字段：name（名称）、ruby（可选中文注音）、link、description、date（用于按加入时间倒序）。
+- name: "Math Symbol Converter"
+  ruby: "数学符号转换器"
+  link: /widgets/math-symbol-converter.html
+  description: "Convert plain Latin letters into 13 Unicode mathematical fonts (script, Fraktur, double-struck, etc.)"
+  date: 2026-08-12
+
+- name: "Static QR Code Generator"
+  ruby: "大容量静态二维码生成器"
+  link: /widgets/qrcode-generator.html
+  description: "Content is encoded directly into the pattern — no server needed. Supports Chinese and up to ~2953 bytes (Version 40 + ECC L)."
+  date: 2026-12-15
