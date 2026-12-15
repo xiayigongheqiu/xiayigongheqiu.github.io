@@ -1,13 +1,31 @@
 # Widgets 注册表：新增 widget 时，把 HTML 文件放进 /widgets/，再在此登记一行。
 # 字段：name（名称）、ruby（可选中文注音）、link、description、date（用于按加入时间倒序）。
-- name: "Math Symbol Converter"
-  ruby: "数学符号转换器"
-  link: /widgets/math-symbol-converter.html
-  description: "Convert plain Latin letters into 13 Unicode mathematical fonts (script, Fraktur, double-struck, etc.)"
+- name: "Individual Income Tax Calculator"
+  ruby: "中国个税计算器"
+  link: /widgets/tax-calculator.html
+  description: "按累计预扣预缴法估算工资薪金个税（起征点 + 五险一金 + 专项附加扣除），附全年逐月预扣表。"
+  date: 2026-12-15
+
+- name: "Time Value of Money Calculator"
+  ruby: "货币时间价值计算器"
+  link: /widgets/tvm-calculator.html
+  description: "复利终值 / 现值与年金计算，支持期末普通年金与期初即付年金。"
+  date: 2026-12-15
+
+- name: "Depreciation Calculator"
+  ruby: "固定资产折旧计算器"
+  link: /widgets/depreciation-calculator.html
+  description: "直线法、双倍余额递减法、年数总和法三种折旧方式逐年对照。"
   date: 2026-12-15
 
 - name: "Static QR Code Generator"
   ruby: "大容量静态二维码生成器"
   link: /widgets/qrcode-generator.html
   description: "Content is encoded directly into the pattern — no server needed. Supports Chinese and up to ~2953 bytes (Version 40 + ECC L)."
+  date: 2026-12-15
+
+- name: "Math Symbol Converter"
+  ruby: "数学符号转换器"
+  link: /widgets/math-symbol-converter.html
+  description: "Convert plain Latin letters into 13 Unicode mathematical fonts (script, Fraktur, double-struck, etc.)"
   date: 2026-12-15

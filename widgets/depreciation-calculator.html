@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>固定资产折旧计算器</title>
+<style>
+  :root {
+    --bg: #ffffff; --bg-soft: #f5f7fa; --card: #ffffff; --text: #2b2b2e; --muted: #6b7280;
+    --border: #e5e7eb; --link: #2f6fb2; --link-hover: #b04a75;
+    --flag-blue: #5bcefa; --flag-pink: #f5a9b8;
+    --btn-bg: #2f6fb2; --btn-text: #ffffff; --btn-hover: #b04a75;
+    --btn2-bg: #eef1f6; --btn2-text: #333333;
+    --th: #f5f7fa;
+    --warn-bg: #fff7ed; --warn-border: #fed7aa; --warn-text: #9a3412;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181c; --bg-soft: #21242c; --card: #1f2229; --text: #e9e9ee; --muted: #9aa0ab;
+      --border: #343844; --link: #7fc4f5; --link-hover: #f7b8cb;
+      --btn-bg: #7fc4f5; --btn-text: #101319; --btn-hover: #f7b8cb;
+      --btn2-bg: #2a2d36; --btn2-text: #e9e9ee;
+      --th: #242830;
+      --warn-bg: #2b2117; --warn-border: #7c5a2b; --warn-text: #f0b87e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    max-width: 860px; margin: 0 auto; padding: 32px 20px;
+    background: var(--bg); color: var(--text);
+  }
+  .flag-stripe {
+    height: 5px; margin: -32px -20px 28px;
+    background: linear-gradient(90deg,
+      var(--flag-blue) 0%, var(--flag-blue) 20%,
+      var(--flag-pink) 20%, var(--flag-pink) 40%,
+      #ffffff 40%, #ffffff 60%,
+      var(--flag-pink) 60%, var(--flag-pink) 80%,
+      var(--flag-blue) 80%, var(--flag-blue) 100%);
+  }
+  .back { font-size: 14px; margin-bottom: 14px; }
+  .back a { color: var(--link); text-decoration: none; }
+  .back a:hover { color: var(--link-hover); }
+  h1 { font-size: 20px; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+  input {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-soft); color: var(--text); font-size: 15px;
+  }
+  input:focus { outline: 2px solid var(--link); border-color: transparent; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  button { padding: 9px 18px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; background: var(--btn-bg); color: var(--btn-text); }
+  button:hover { background: var(--btn-hover); }
+  button.secondary { background: var(--btn2-bg); color: var(--btn2-text); }
+  button.secondary:hover { background: var(--border); }
+  .result { margin-top: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .result h2 { font-size: 16px; margin: 0 0 10px; }
+  .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 16px; }
+  .kv .item { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .kv .k { font-size: 12px; color: var(--muted); }
+  .kv .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: right; }
+  th { background: var(--th); font-weight: 600; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.total td { font-weight: 700; background: var(--th); }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-top: 12px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.7; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="flag-stripe"></div>
+<p class="back"><a href="https://xiayigongheqiu.github.io/">← 返回虾球's Website</a></p>
+
+<h1>固定资产折旧计算器</h1>
+<p class="subtitle">直线法 · 双倍余额递减法 · 年数总和法（结果仅供学习参考）</p>
+
+<div class="card">
+  <label for="cost">原值（购置成本，元）</label>
+  <input type="number" id="cost" value="100000" min="0" step="1000">
+
+  <label for="salvage">预计净残值（元）</label>
+  <input type="number" id="salvage" value="0" min="0" step="500">
+
+  <label for="years">预计使用年限（年，1–50 的整数）</label>
+  <input type="number" id="years" value="5" min="1" max="50" step="1">
+
+  <div class="controls">
+    <button id="calc-btn">计算折旧表</button>
+    <button id="clear-btn" class="secondary">清空</button>
+  </div>
+</div>
+
+<div id="warn" class="warn hidden"></div>
+
+<div id="result" class="result hidden">
+  <h2>年折旧率对比</h2>
+  <div class="kv">
+    <div class="item"><div class="k">直线法（各年相同）</div><div class="v" id="v-sl-rate"></div></div>
+    <div class="item"><div class="k">双倍余额递减法（前 n−2 年）</div><div class="v" id="v-ddb-rate"></div></div>
+    <div class="item"><div class="k">年数总和法（第 1 年）</div><div class="v" id="v-syd-rate"></div></div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>年份</th><th>直线法</th><th>双倍余额递减法</th><th>年数总和法</th></tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<p class="hint">
+  说明（我国会计准则实务口径）：<br>
+  ① 直线法：年折旧额 =（原值 − 预计净残值）÷ 使用年限。<br>
+  ② 双倍余额递减法：年折旧率 = 2 ÷ 使用年限；年折旧额 = 期初账面净值 × 年折旧率；在最后两年改为直线法，将（账面净值 − 预计净残值）平均摊销。<br>
+  ③ 年数总和法：年折旧率 = 尚可使用年限 ÷ 年数总和（年数总和 = n(n+1)/2）；年折旧额 =（原值 − 预计净残值）× 年折旧率。<br>
+  三种方法计提总额相同（均为原值 − 净残值），只是时间分布不同；实务中折旧方法一经确定不得随意变更。
+</p>
+
+<script>
+(function () {
+  const costEl = document.getElementById('cost');
+  const salvageEl = document.getElementById('salvage');
+  const yearsEl = document.getElementById('years');
+  const warnEl = document.getElementById('warn');
+  const resultEl = document.getElementById('result');
+  const tbody = document.getElementById('tbody');
+
+  function fmt(n) {
+    const neg = n < 0;
+    const s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function calc() {
+    const cost = Number(costEl.value) || 0;
+    const salvage = Number(salvageEl.value) || 0;
+    const n = Math.floor(Number(yearsEl.value) || 0);
+    if (!(n >= 1 && n <= 50)) {
+      warnEl.textContent = '使用年限请输入 1–50 的整数。';
+      warnEl.classList.remove('hidden');
+      resultEl.classList.add('hidden');
+      return;
+    }
+    if (salvage > cost) {
+      warnEl.textContent = '预计净残值不能大于原值。';
+      warnEl.classList.remove('hidden');
+      resultEl.classList.add('hidden');
+      return;
+    }
+    warnEl.classList.add('hidden');
+
+    const depSL = (cost - salvage) / n;
+
+    // 双倍余额递减法：前 n-2 年按 2/n 计提，最后两年直线分摊
+    const DDB = [];
+    let book = cost;
+    if (n === 1) {
+      DDB.push(cost - salvage);
+    } else if (n === 2) {
+      DDB.push((cost - salvage) / 2, (cost - salvage) / 2);
+    } else {
+      for (let k = 1; k <= n; k++) {
+        if (k <= n - 2) {
+          const d = book * 2 / n;
+          DDB.push(d);
+          book -= d;
+        } else {
+          const d = (book - salvage) / (n - k + 1);
+          DDB.push(d);
+          book -= d;
+        }
+      }
+    }
+
+    // 年数总和法
+    const S = n * (n + 1) / 2;
+    const SYD = [];
+    for (let k = 1; k <= n; k++) {
+      SYD.push((cost - salvage) * (n - k + 1) / S);
+    }
+
+    let html = '', sumSL = 0, sumDDB = 0, sumSYD = 0;
+    for (let k = 1; k <= n; k++) {
+      sumSL += depSL;
+      sumDDB += DDB[k - 1];
+      sumSYD += SYD[k - 1];
+      html += `<tr><td>第 ${k} 年</td><td>${fmt(depSL)}</td><td>${fmt(DDB[k - 1])}</td><td>${fmt(SYD[k - 1])}</td></tr>`;
+    }
+    html += `<tr class="total"><td>合计</td><td>${fmt(sumSL)}</td><td>${fmt(sumDDB)}</td><td>${fmt(sumSYD)}</td></tr>`;
+
+    document.getElementById('v-sl-rate').textContent = (100 / n).toFixed(2) + '%';
+    document.getElementById('v-ddb-rate').textContent = (200 / n).toFixed(2) + '%';
+    document.getElementById('v-syd-rate').textContent = (100 * n / S).toFixed(2) + '%';
+    tbody.innerHTML = html;
+    resultEl.classList.remove('hidden');
+  }
+
+  document.getElementById('calc-btn').addEventListener('click', calc);
+  document.getElementById('clear-btn').addEventListener('click', () => {
+    costEl.value = '100000';
+    salvageEl.value = '0';
+    yearsEl.value = '5';
+    warnEl.classList.add('hidden');
+    resultEl.classList.add('hidden');
+  });
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 layout: post
 title: "Simplex Algorithm"
 date: 2026-11-05
+tags: [运筹学, 数学]
 last_modified_at: 2026-12-01
 ---
 

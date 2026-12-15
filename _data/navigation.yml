@@ -1,6 +1,10 @@
 - name: 首页
   link: /
+- name: 关于
+  link: /about.html
 - name: 博客
   link: /blog.html
+- name: 标签
+  link: /tags.html
 - name: Widgets
   link: /widgets.html

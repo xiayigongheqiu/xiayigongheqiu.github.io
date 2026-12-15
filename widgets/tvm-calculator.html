@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>货币时间价值计算器</title>
+<style>
+  :root {
+    --bg: #ffffff; --bg-soft: #f5f7fa; --card: #ffffff; --text: #2b2b2e; --muted: #6b7280;
+    --border: #e5e7eb; --link: #2f6fb2; --link-hover: #b04a75;
+    --flag-blue: #5bcefa; --flag-pink: #f5a9b8;
+    --btn-bg: #2f6fb2; --btn-text: #ffffff; --btn-hover: #b04a75;
+    --btn2-bg: #eef1f6; --btn2-text: #333333;
+    --warn-bg: #fff7ed; --warn-border: #fed7aa; --warn-text: #9a3412;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181c; --bg-soft: #21242c; --card: #1f2229; --text: #e9e9ee; --muted: #9aa0ab;
+      --border: #343844; --link: #7fc4f5; --link-hover: #f7b8cb;
+      --btn-bg: #7fc4f5; --btn-text: #101319; --btn-hover: #f7b8cb;
+      --btn2-bg: #2a2d36; --btn2-text: #e9e9ee;
+      --warn-bg: #2b2117; --warn-border: #7c5a2b; --warn-text: #f0b87e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    max-width: 860px; margin: 0 auto; padding: 32px 20px;
+    background: var(--bg); color: var(--text);
+  }
+  .flag-stripe {
+    height: 5px; margin: -32px -20px 28px;
+    background: linear-gradient(90deg,
+      var(--flag-blue) 0%, var(--flag-blue) 20%,
+      var(--flag-pink) 20%, var(--flag-pink) 40%,
+      #ffffff 40%, #ffffff 60%,
+      var(--flag-pink) 60%, var(--flag-pink) 80%,
+      var(--flag-blue) 80%, var(--flag-blue) 100%);
+  }
+  .back { font-size: 14px; margin-bottom: 14px; }
+  .back a { color: var(--link); text-decoration: none; }
+  .back a:hover { color: var(--link-hover); }
+  h1 { font-size: 20px; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+  input, select {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-soft); color: var(--text); font-size: 15px;
+  }
+  input:focus, select:focus { outline: 2px solid var(--link); border-color: transparent; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .field-note { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  button { padding: 9px 18px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; background: var(--btn-bg); color: var(--btn-text); }
+  button:hover { background: var(--btn-hover); }
+  button.secondary { background: var(--btn2-bg); color: var(--btn2-text); }
+  button.secondary:hover { background: var(--border); }
+  .result { margin-top: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .result h2 { font-size: 16px; margin: 0 0 10px; }
+  .big { font-size: 26px; font-weight: 700; color: var(--link); margin-bottom: 8px; }
+  .formula { font-size: 13px; color: var(--muted); font-family: ui-monospace, Consolas, Menlo, monospace; line-height: 1.6; }
+  .params { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-top: 12px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.7; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="flag-stripe"></div>
+<p class="back"><a href="https://xiayigongheqiu.github.io/">← 返回虾球's Website</a></p>
+
+<h1>货币时间价值计算器</h1>
+<p class="subtitle">复利终值 / 现值与年金计算 · 财务管理核心工具（结果仅供学习参考）</p>
+
+<div class="card">
+  <div class="grid2">
+    <div>
+      <label for="pv">现值 PV（元）</label>
+      <input type="number" id="pv" value="0" step="any">
+    </div>
+    <div>
+      <label for="fv">终值 FV（元）</label>
+      <input type="number" id="fv" value="0" step="any">
+    </div>
+    <div>
+      <label for="pmt">每期支付 PMT（元，年金，无则填 0）</label>
+      <input type="number" id="pmt" value="0" step="any">
+    </div>
+    <div>
+      <label for="rate">每期利率（%，期与利率同频：按年计息填年利率）</label>
+      <input type="number" id="rate" value="5" step="any">
+    </div>
+    <div>
+      <label for="n">期数 n（如按年计息即年数）</label>
+      <input type="number" id="n" value="10" min="1" step="1">
+    </div>
+    <div>
+      <label for="mode">计息方式</label>
+      <select id="mode">
+        <option value="ordinary" selected>期末（普通年金）</option>
+        <option value="due">期初（即付年金）</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="fv-btn">计算终值 FV</button>
+    <button id="pv-btn" class="secondary">计算现值 PV</button>
+    <button id="clear-btn" class="secondary">清空</button>
+  </div>
+</div>
+
+<div id="warn" class="warn hidden"></div>
+
+<div id="result" class="result hidden">
+  <h2 id="result-title"></h2>
+  <div class="big" id="result-value"></div>
+  <div class="formula" id="result-formula"></div>
+  <div class="params" id="result-params"></div>
+</div>
+
+<p class="hint">
+  公式（i 为每期利率，n 为期数）：<br>
+  复利终值 FV = PV·(1+i)<sup>n</sup>；年金终值系数 = [(1+i)<sup>n</sup> − 1] / i；年金现值系数 = [1 − (1+i)<sup>−n</sup>] / i。<br>
+  期末普通年金：FV = PV·(1+i)<sup>n</sup> + PMT·年金终值系数；PV = FV/(1+i)<sup>n</sup> + PMT·年金现值系数。<br>
+  期初即付年金：把 PMT 部分再乘以 (1+i)。利率为 0 时按简单加总计算。
+</p>
+
+<script>
+(function () {
+  const pvEl = document.getElementById('pv');
+  const fvEl = document.getElementById('fv');
+  const pmtEl = document.getElementById('pmt');
+  const rateEl = document.getElementById('rate');
+  const nEl = document.getElementById('n');
+  const modeEl = document.getElementById('mode');
+  const warnEl = document.getElementById('warn');
+  const resultEl = document.getElementById('result');
+
+  function fmt(n) {
+    const neg = n < 0;
+    const s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function compute(target) {
+    const PV = Number(pvEl.value) || 0;
+    const FV = Number(fvEl.value) || 0;
+    const PMT = Number(pmtEl.value) || 0;
+    const i = (Number(rateEl.value) || 0) / 100;
+    const n = Math.max(1, Math.floor(Number(nEl.value) || 0));
+    const due = modeEl.value === 'due';
+    if (i < 0) {
+      warnEl.textContent = '每期利率不能为负。';
+      warnEl.classList.remove('hidden');
+      resultEl.classList.add('hidden');
+      return;
+    }
+    warnEl.classList.add('hidden');
+
+    let result, formula;
+    const m = due ? (1 + i) : 1;
+    if (target === 'fv') {
+      if (i === 0) {
+        result = PV + PMT * n;
+        formula = 'FV = PV + PMT × n（利率为 0，无时间价值）';
+      } else {
+        const af = (Math.pow(1 + i, n) - 1) / i;
+        result = PV * Math.pow(1 + i, n) + PMT * af * m;
+        formula = 'FV = PV·(1+i)^n + PMT·[((1+i)^n − 1)/i]' + (due ? '·(1+i)' : '');
+      }
+      document.getElementById('result-title').textContent = '终值 FV';
+    } else {
+      if (i === 0) {
+        result = FV - PMT * n;
+        formula = 'PV = FV − PMT × n（利率为 0）';
+      } else {
+        const ap = (1 - Math.pow(1 + i, -n)) / i;
+        result = FV / Math.pow(1 + i, n) + PMT * ap * m;
+        formula = 'PV = FV/(1+i)^n + PMT·[(1 − (1+i)^−n)/i]' + (due ? '·(1+i)' : '');
+      }
+      document.getElementById('result-title').textContent = '现值 PV';
+    }
+
+    document.getElementById('result-value').textContent = fmt(result) + ' 元';
+    document.getElementById('result-formula').textContent = formula;
+    document.getElementById('result-params').textContent =
+      '参数：i = ' + (i * 100) + '%/期，n = ' + n + ' 期，PMT = ' + fmt(PMT) + ' 元，' +
+      (due ? '期初即付年金' : '期末普通年金');
+    resultEl.classList.remove('hidden');
+  }
+
+  document.getElementById('fv-btn').addEventListener('click', () => compute('fv'));
+  document.getElementById('pv-btn').addEventListener('click', () => compute('pv'));
+  document.getElementById('clear-btn').addEventListener('click', () => {
+    pvEl.value = '0'; fvEl.value = '0'; pmtEl.value = '0';
+    rateEl.value = '5'; nEl.value = '10'; modeEl.value = 'ordinary';
+    warnEl.classList.add('hidden');
+    resultEl.classList.add('hidden');
+  });
+})();
+</script>
+</body>
+</html>

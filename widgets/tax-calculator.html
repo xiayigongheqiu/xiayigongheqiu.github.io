@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国个税计算器</title>
+<style>
+  :root {
+    --bg: #ffffff; --bg-soft: #f5f7fa; --card: #ffffff; --text: #2b2b2e; --muted: #6b7280;
+    --border: #e5e7eb; --link: #2f6fb2; --link-hover: #b04a75;
+    --flag-blue: #5bcefa; --flag-pink: #f5a9b8;
+    --btn-bg: #2f6fb2; --btn-text: #ffffff; --btn-hover: #b04a75;
+    --btn2-bg: #eef1f6; --btn2-text: #333333;
+    --th: #f5f7fa;
+    --warn-bg: #fff7ed; --warn-border: #fed7aa; --warn-text: #9a3412;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181c; --bg-soft: #21242c; --card: #1f2229; --text: #e9e9ee; --muted: #9aa0ab;
+      --border: #343844; --link: #7fc4f5; --link-hover: #f7b8cb;
+      --btn-bg: #7fc4f5; --btn-text: #101319; --btn-hover: #f7b8cb;
+      --btn2-bg: #2a2d36; --btn2-text: #e9e9ee;
+      --th: #242830;
+      --warn-bg: #2b2117; --warn-border: #7c5a2b; --warn-text: #f0b87e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    max-width: 860px; margin: 0 auto; padding: 32px 20px;
+    background: var(--bg); color: var(--text);
+  }
+  .flag-stripe {
+    height: 5px; margin: -32px -20px 28px;
+    background: linear-gradient(90deg,
+      var(--flag-blue) 0%, var(--flag-blue) 20%,
+      var(--flag-pink) 20%, var(--flag-pink) 40%,
+      #ffffff 40%, #ffffff 60%,
+      var(--flag-pink) 60%, var(--flag-pink) 80%,
+      var(--flag-blue) 80%, var(--flag-blue) 100%);
+  }
+  .back { font-size: 14px; margin-bottom: 14px; }
+  .back a { color: var(--link); text-decoration: none; }
+  .back a:hover { color: var(--link-hover); }
+  h1 { font-size: 20px; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+  input, select {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-soft); color: var(--text); font-size: 15px;
+  }
+  input:focus, select:focus { outline: 2px solid var(--link); border-color: transparent; }
+  .field-note { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  button { padding: 9px 18px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; background: var(--btn-bg); color: var(--btn-text); }
+  button:hover { background: var(--btn-hover); }
+  button.secondary { background: var(--btn2-bg); color: var(--btn2-text); }
+  button.secondary:hover { background: var(--border); }
+  .result { margin-top: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .result h2 { font-size: 16px; margin: 0 0 10px; }
+  .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; }
+  .kv .item { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .kv .k { font-size: 12px; color: var(--muted); }
+  .kv .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: right; }
+  th { background: var(--th); font-weight: 600; }
+  td:first-child, th:first-child { text-align: left; }
+  .warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-top: 12px; border: 1px solid var(--warn-border); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.7; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="flag-stripe"></div>
+<p class="back"><a href="https://xiayigongheqiu.github.io/">← 返回虾球's Website</a></p>
+
+<h1>中国个税计算器</h1>
+<p class="subtitle">工资薪金所得 · 累计预扣预缴法（按全年月工资恒定估算，结果仅供学习参考）</p>
+
+<div class="card">
+  <label for="salary">月税前工资（元）</label>
+  <input type="number" id="salary" value="10000" min="0" step="100">
+
+  <label for="insurance">个人五险一金合计（元/月）</label>
+  <input type="number" id="insurance" value="0" min="0" step="50">
+
+  <label for="extra">专项附加扣除合计（元/月）</label>
+  <input type="number" id="extra" value="0" min="0" step="50">
+
+  <p class="field-note">基本减除费用（起征点）5000 元/月已自动计入。专项附加扣除包括：子女教育、继续教育、大病医疗、住房贷款利息、住房租金、赡养老人、3 岁以下婴幼儿照护。</p>
+
+  <div class="controls">
+    <button id="calc-btn">计算</button>
+    <button id="clear-btn" class="secondary">清空</button>
+  </div>
+</div>
+
+<div id="warn" class="warn hidden"></div>
+
+<div id="result" class="result hidden">
+  <h2>计算结果</h2>
+  <div class="kv">
+    <div class="item"><div class="k">每月应纳税所得额</div><div class="v" id="v-monthly"></div></div>
+    <div class="item"><div class="k">全年个税合计</div><div class="v" id="v-tax"></div></div>
+    <div class="item"><div class="k">全年税后收入</div><div class="v" id="v-net"></div></div>
+    <div class="item"><div class="k">税后月均到手</div><div class="v" id="v-avg"></div></div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>月份</th><th>累计应纳税所得额</th><th>当月预扣个税</th><th>当月到手</th></tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<p class="hint">
+  说明：本工具按「累计预扣预缴法」估算每月预扣税额：累计应纳税所得额 =（月工资 − 5000 − 五险一金 − 专项附加扣除）× 已工作月数，再按预扣率表（3%–45% 七级超额累进）计算累计税额；当月预扣 = 本月累计税额 − 上月累计税额。<br>
+  预扣率表（按月换算）：≤3000 元：3%；≤12000 元：10%（速算扣除 210）；≤25000 元：20%（速扣 1410）；≤35000 元：25%（速扣 2660）；≤55000 元：30%（速扣 4410）；≤80000 元：35%（速扣 7160）；＞80000 元：45%（速扣 15160）。<br>
+  年度终了后需综合所得汇算清缴（多退少补）；年终奖、劳务报酬等未包含在内。
+</p>
+
+<script>
+(function () {
+  const START = 5000;
+  const BANDS = [
+    { limit: 3000, rate: 0.03, quick: 0 },
+    { limit: 12000, rate: 0.10, quick: 210 },
+    { limit: 25000, rate: 0.20, quick: 1410 },
+    { limit: 35000, rate: 0.25, quick: 2660 },
+    { limit: 55000, rate: 0.30, quick: 4410 },
+    { limit: 80000, rate: 0.35, quick: 7160 },
+    { limit: Infinity, rate: 0.45, quick: 15160 }
+  ];
+
+  function cumTax(cum) {
+    if (cum <= 0) return 0;
+    for (const b of BANDS) {
+      if (cum <= b.limit) return cum * b.rate - b.quick;
+    }
+    return cum * 0.45 - 15160;
+  }
+
+  function fmt(n) {
+    const neg = n < 0;
+    const s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  const salaryEl = document.getElementById('salary');
+  const insuranceEl = document.getElementById('insurance');
+  const extraEl = document.getElementById('extra');
+  const calcBtn = document.getElementById('calc-btn');
+  const clearBtn = document.getElementById('clear-btn');
+  const warnEl = document.getElementById('warn');
+  const resultEl = document.getElementById('result');
+  const tbody = document.getElementById('tbody');
+
+  function calc() {
+    const salary = Number(salaryEl.value);
+    const ins = Number(insuranceEl.value) || 0;
+    const extra = Number(extraEl.value) || 0;
+    if (!(salary > 0)) {
+      warnEl.textContent = '请填写大于 0 的月税前工资。';
+      warnEl.classList.remove('hidden');
+      resultEl.classList.add('hidden');
+      return;
+    }
+    warnEl.classList.add('hidden');
+
+    const monthly = Math.max(0, salary - START - ins - extra);
+    let prev = 0, totalTax = 0, html = '';
+    for (let k = 1; k <= 12; k++) {
+      const cum = monthly * k;
+      const tc = cumTax(cum);
+      const mt = tc - prev;
+      prev = tc;
+      totalTax += mt;
+      const takeHome = salary - ins - mt;
+      html += `<tr><td>${k} 月</td><td>${fmt(cum)}</td><td>${fmt(mt)}</td><td>${fmt(takeHome)}</td></tr>`;
+    }
+    const yearNet = salary * 12 - ins * 12 - totalTax;
+    document.getElementById('v-monthly').textContent = fmt(monthly) + ' 元';
+    document.getElementById('v-tax').textContent = fmt(totalTax) + ' 元';
+    document.getElementById('v-net').textContent = fmt(yearNet) + ' 元';
+    document.getElementById('v-avg').textContent = fmt(yearNet / 12) + ' 元';
+    tbody.innerHTML = html;
+    resultEl.classList.remove('hidden');
+  }
+
+  calcBtn.addEventListener('click', calc);
+  clearBtn.addEventListener('click', () => {
+    salaryEl.value = '10000';
+    insuranceEl.value = '0';
+    extraEl.value = '0';
+    warnEl.classList.add('hidden');
+    resultEl.classList.add('hidden');
+  });
+})();
+</script>
+</body>
+</html>

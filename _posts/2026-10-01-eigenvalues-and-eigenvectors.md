@@ -2,6 +2,7 @@
 layout: post
 title: "Eigenvalues & Eigenvectors"
 date: 2026-10-01
+tags: [线性代数]
 last_modified_at: 2026-10-01
 ---
 
