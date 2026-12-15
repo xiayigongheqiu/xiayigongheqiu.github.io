@@ -1,0 +1,147 @@
+<!-- 首页名片卡片：内容在 _data/profile.yml 中编辑（标签用竖线 | 前后包裹） -->
+<div class="profile-card" id="profile-card">
+  <div class="pc-namerow">
+    <span class="pc-name">{{ site.data.profile.name }}</span>
+    {%- if site.data.profile.handle and site.data.profile.handle != "" -%}
+      <span class="pc-handle">{{ site.data.profile.handle }}</span>
+    {%- endif -%}
+    <button class="pc-save" id="pc-save-btn" type="button">📸 保存为图片</button>
+  </div>
+  <div class="pc-badges">
+    {%- assign tags = site.data.profile.tags | split: "|" -%}
+    {%- for t in tags -%}
+      {%- assign t2 = t | strip -%}
+      {%- if t2 != "" -%}
+        <span class="pc-badge">{{ t2 }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- if site.data.profile.contact and site.data.profile.contact != "" -%}
+    <div class="pc-contact" id="pc-contact">{{ site.data.profile.contact }}</div>
+  {%- endif -%}
+</div>
+
+<script>
+(function () {
+  var DATA = {
+    name: {{ site.data.profile.name | jsonify }},
+    handle: {{ site.data.profile.handle | jsonify }},
+    tags: {{ site.data.profile.tags | jsonify }},
+    contact: {{ site.data.profile.contact | jsonify }}
+  };
+  var tagList = (DATA.tags || '').split('|').map(function (s) { return s.trim(); }).filter(Boolean);
+
+  // 联系方式自动识别链接与邮箱
+  var contactEl = document.getElementById('pc-contact');
+  if (contactEl && DATA.contact) {
+    contactEl.innerHTML = DATA.contact
+      .replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+      .replace(/([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, '<a href="mailto:$1">$1</a>');
+  }
+
+  var FONT = '-apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+  var W = 800, SCALE = 2, PAD = 48, ROW_H = 38, GAP = 12, MAXW = W - PAD * 2;
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function draw() {
+    // 预计算标签换行后的总高度
+    var tmp = document.createElement('canvas').getContext('2d');
+    tmp.font = '20px ' + FONT;
+    var x = PAD, y = 130;
+    tagList.forEach(function (b) {
+      var cw = tmp.measureText(b).width + 28;
+      if (x + cw > PAD + MAXW) {
+        x = PAD;
+        y += ROW_H + GAP;
+      }
+      x += cw + 10;
+    });
+    var badgesEnd = tagList.length ? y + ROW_H : y;
+    var H = badgesEnd + 70;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = W * SCALE;
+    canvas.height = H * SCALE;
+    var ctx = canvas.getContext('2d');
+    ctx.scale(SCALE, SCALE);
+
+    // 背景
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    // 底部旗色条纹
+    var colors = ['#5bcefa', '#f5a9b8', '#ffffff', '#f5a9b8', '#5bcefa'];
+    for (var i = 0; i < 5; i++) {
+      ctx.fillStyle = colors[i];
+      ctx.fillRect(W * i / 5, H - 10, W / 5, 10);
+    }
+
+    // 名称与 handle
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#2f6fb2';
+    ctx.font = 'bold 36px ' + FONT;
+    ctx.fillText(DATA.name, PAD, 80);
+    if (DATA.handle) {
+      var nameW = ctx.measureText(DATA.name).width;
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '22px ' + FONT;
+      ctx.fillText(DATA.handle, PAD + nameW + 18, 80);
+    }
+
+    // 标签徽章（蓝粉交替）
+    x = PAD;
+    y = 130;
+    ctx.font = '20px ' + FONT;
+    tagList.forEach(function (b, idx) {
+      var cw = ctx.measureText(b).width + 28;
+      if (x + cw > PAD + MAXW) {
+        x = PAD;
+        y += ROW_H + GAP;
+      }
+      ctx.fillStyle = (idx % 2 === 0) ? '#eef4fb' : '#fdf1f6';
+      roundRect(ctx, x, y, cw, ROW_H, 19);
+      ctx.fill();
+      ctx.strokeStyle = (idx % 2 === 0) ? '#5bcefa' : '#f5a9b8';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, x, y, cw, ROW_H, 19);
+      ctx.stroke();
+      ctx.fillStyle = (idx % 2 === 0) ? '#2f6fb2' : '#b04a75';
+      ctx.fillText(b, x + 14, y + 26);
+      x += cw + 10;
+    });
+
+    // 联系方式
+    if (DATA.contact) {
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '20px ' + FONT;
+      ctx.fillText(DATA.contact, PAD, badgesEnd + 46);
+    }
+
+    // 边框（压过底部条纹）
+    ctx.strokeStyle = '#e5e7eb';
+    ctx.lineWidth = 2;
+    roundRect(ctx, 1, 1, W - 2, H - 2, 18);
+    ctx.stroke();
+
+    return canvas;
+  }
+
+  document.getElementById('pc-save-btn').addEventListener('click', function () {
+    var canvas = draw();
+    var a = document.createElement('a');
+    a.download = 'xiuqiu-profile-card.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+})();
+</script>
