@@ -4,6 +4,6 @@
 # 例如： tags: "|MtF| |business student| |Esperantisto|"
 # 程序会自动忽略空项，所以竖线连续出现也不影响。
 name: "XiāQiú"                         # 名称（中英文不限）
-handle: "虾夷共和球"              # 可选：名称旁的账号 handle；不需要请留空 ""
+handle: "@xiayigongheqiu"              # 可选：名称旁的账号 handle；不需要请留空 ""
 tags: "|MtF| |business student| |Accounting Professional Qualification| |Esperantisto| |Minecraft| |vibe coding|"
 contact: "📧 xiayigongheqiu@outlook.com · 🔗 xiayigongheqiu.github.io · 📍 Shandong, China"
