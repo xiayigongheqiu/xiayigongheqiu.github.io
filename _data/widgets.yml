@@ -1,5 +1,11 @@
 # Widgets 注册表：新增 widget 时，把 HTML 文件放进 /widgets/，再在此登记一行。
 # 字段：name（名称）、ruby（可选中文注音）、link、description、date（用于按加入时间倒序）。
+- name: "Accounting Voucher Generator"
+  ruby: "记账凭证"
+  link: /widgets/voucher.html
+  description: "通用记账凭证填写：分录增删、借贷平衡校验、打印/另存为 PDF（学习/参考，非正式凭证）。"
+  date: 2026-12-16
+
 - name: "Individual Income Tax Calculator"
   ruby: "中国个税计算器"
   link: /widgets/tax-calculator.html
