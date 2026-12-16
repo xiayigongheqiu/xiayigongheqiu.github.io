@@ -75,7 +75,11 @@
   #status.bad { color: var(--bad); }
   .sig { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 24px; font-size: 13px; }
   .sig .cell { flex: 1 1 110px; text-align: center; }
-  .sig .cell .blank { height: 26px; border-bottom: 1px solid var(--border); }
+  .sig .cell input {
+    width: 100%; height: 30px; border: none; border-bottom: 1px solid var(--border);
+    border-radius: 0; background: transparent; text-align: center; padding: 4px 2px; color: var(--text);
+  }
+  .sig .cell input:focus { outline: none; border-bottom: 2px solid var(--link); }
   .v-note { margin-top: 18px; font-size: 12px; color: var(--muted); text-align: center; }
   .hint { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.7; }
   @media print {
@@ -87,7 +91,7 @@
     .vt th, .vt td { border: 1px solid #000; color: #000; background: #fff !important; }
     .vt td input { border: none; background: transparent !important; color: #000; }
     #status.ok, #status.bad { color: #000; }
-    .sig .cell .blank { border-bottom: 1px solid #000; }
+    .sig .cell input { border: none; border-bottom: 1px solid #000; background: transparent !important; color: #000; }
   }
 </style>
 </head>
@@ -132,11 +136,11 @@
     </tfoot>
   </table>
   <div class="sig">
-    <div class="cell"><div>制单</div><div class="blank"></div></div>
-    <div class="cell"><div>审核</div><div class="blank"></div></div>
-    <div class="cell"><div>出纳</div><div class="blank"></div></div>
-    <div class="cell"><div>记账</div><div class="blank"></div></div>
-    <div class="cell"><div>会计主管</div><div class="blank"></div></div>
+    <div class="cell"><div>制单</div><input type="text" aria-label="制单"></div>
+    <div class="cell"><div>审核</div><input type="text" aria-label="审核"></div>
+    <div class="cell"><div>出纳</div><input type="text" aria-label="出纳"></div>
+    <div class="cell"><div>记账</div><input type="text" aria-label="记账"></div>
+    <div class="cell"><div>会计主管</div><input type="text" aria-label="会计主管"></div>
   </div>
   <p class="v-note">学习/参考，非正式凭证</p>
 </div>
@@ -229,6 +233,8 @@
     document.getElementById('v-date').value = today();
     document.getElementById('v-no').value = '';
     document.getElementById('v-att').value = '0';
+    var sigs = document.querySelectorAll('.sig input');
+    for (var i = 0; i < sigs.length; i++) sigs[i].value = '';
     tbody.innerHTML = rowHtml();
     recalc();
     sendH();
