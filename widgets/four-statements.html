@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>四表学习/参考 Widget</title>
+<style>
+:root{--bg:#ffffff;--bg-soft:#f5f7fa;--card:#ffffff;--text:#2b2b2e;--muted:#6b7280;--border:#e5e7eb;--link:#2f6fb2;--link-hover:#b04a75;--btn-bg:#2f6fb2;--btn-text:#fff;--btn-hover:#b04a75;--btn2-bg:#eef1f6;--btn2-text:#333;--th:#f5f7fa;--ok:#1f7a4d;--ok-bg:#eafaf0;--bad:#b3402a;--bad-bg:#fff1ed;--miss:#6b7280;--miss-bg:#f3f4f6;--warn-bg:#fff7ed;--warn-border:#fed7aa;--warn-text:#9a3412}
+@media (prefers-color-scheme:dark){:root{--bg:#17181c;--bg-soft:#21242c;--card:#1f2229;--text:#e9e9ee;--muted:#9aa0ab;--border:#343844;--link:#7fc4f5;--link-hover:#f7b8cb;--btn-bg:#7fc4f5;--btn-text:#101319;--btn-hover:#f7b8cb;--btn2-bg:#2a2d36;--btn2-text:#e9e9ee;--th:#242830;--ok:#58c98b;--ok-bg:#12261b;--bad:#ff9c82;--bad-bg:#2f1d17;--miss:#9aa0ab;--miss-bg:#262a32;--warn-bg:#2b2117;--warn-border:#7c5a2b;--warn-text:#f0b87e}}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;padding:20px 16px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;line-height:1.65;max-width:1180px;margin-left:auto;margin-right:auto}
+.flag-stripe{height:5px;margin:-20px -16px 18px;background:linear-gradient(90deg,#5bcefa 0 20%,#f5a9b8 20% 40%,#fff 40% 60%,#f5a9b8 60% 80%,#5bcefa 80% 100%)}
+.back{font-size:14px;margin:0 0 8px}.back a{color:var(--link);text-decoration:none}.back a:hover{color:var(--link-hover)}
+h1{font-size:22px;margin:0 0 4px}
+.subtitle{color:var(--muted);font-size:14px;margin:0 0 10px}
+.disclaimer{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);border-radius:10px;padding:9px 12px;font-size:13px;margin:10px 0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--btn2-bg);color:var(--btn2-text);border-radius:9px;padding:7px 12px;font-size:14px}
+button:hover{border-color:var(--link)}
+button.active,button.primary{background:var(--btn-bg);color:var(--btn-text);border-color:var(--btn-bg)}
+button.primary:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+.mode-switch{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.mode-switch button{border:none;border-radius:0;background:var(--btn2-bg)}
+.mode-switch button.active{background:var(--btn-bg);color:var(--btn-text)}
+.scope-note{font-size:13px;color:var(--muted);margin:0 0 10px;flex-basis:100%}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:12px;align-items:start}
+.main{min-width:0}
+.table-wrap{overflow:auto;max-height:70vh;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+caption{caption-side:top;text-align:left;font-weight:700;padding:10px 12px;background:var(--bg);font-size:15px}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:right;vertical-align:top}
+thead th{position:sticky;top:0;z-index:2;background:var(--th);font-weight:700}
+th[scope=row]{text-align:left;font-weight:600}
+td.num{font-variant-numeric:tabular-nums}
+td.auto{font-weight:700;background:var(--th)}
+.lv0{padding-left:8px}.lv1{padding-left:26px}.lv2{padding-left:44px}
+tr.item{cursor:pointer}
+tr.item:hover th,tr.item:hover td{background:var(--bg-soft)}
+tr.total th,tr.total td{font-weight:700;background:var(--th)}
+tr.grand th,tr.grand td{font-weight:800;background:var(--th)}
+tr.contra td.num{color:var(--muted)}
+tr.section td{font-weight:700;background:var(--bg-soft)}
+input[type=text]{width:100%;max-width:150px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-soft);color:var(--text);font:inherit;text-align:right}
+input[type=text]:focus{outline:2px solid var(--link);border-color:transparent}
+.detail-panel{position:sticky;top:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+.detail-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.detail-head strong{font-size:16px}
+.detail-head button{padding:3px 9px;line-height:1.2}
+.muted{color:var(--muted);font-size:13px}
+.op-chip{display:inline-block;background:var(--bg-soft);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:8px}
+.cf{margin:9px 0 0;border-top:1px dashed var(--border);padding-top:6px}
+.cf dt{font-size:12px;color:var(--muted);font-weight:700}
+.cf dd{margin:2px 0 0;font-size:14px}
+.simple-note{font-size:12px;color:var(--muted);margin-top:10px}
+.card h3{margin:0 0 6px;font-size:15px}
+.check-panel,.mapping,.notes{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:14px}
+.check-panel h2,.mapping h2,.notes h2{margin:0 0 10px;font-size:16px}
+.check{background:var(--bg-soft);border:1px solid var(--border);border-left:4px solid var(--miss);border-radius:8px;padding:10px 12px;margin:8px 0}
+.check.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.check.fail{border-left-color:var(--bad);background:var(--bad-bg)}
+.check.missing{border-left-color:var(--miss);background:var(--miss-bg)}
+.check .cname{font-weight:700}
+.badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;margin-left:8px}
+.badge.pass{background:var(--ok);color:#fff}.badge.fail{background:var(--bad);color:#fff}.badge.missing{background:var(--miss);color:#fff}
+.check .cdetail{font-size:13px;margin-top:4px}
+.check .cexplain{font-size:12px;color:var(--muted);margin-top:4px}
+.mapping table{min-width:820px;margin-top:8px}
+.mapping th,.mapping td{text-align:left;font-size:13px}
+.notes ul{margin:6px 0 0;padding-left:22px}
+.notes li{font-size:13px;margin:4px 0}
+#printHeader{display:none}
+@media (max-width:980px){.layout{grid-template-columns:1fr}.detail-panel{display:none;position:fixed;left:12px;right:12px;bottom:12px;top:auto;max-height:45vh;z-index:30;box-shadow:0 8px 30px rgba(0,0,0,.25)}.detail-panel.open{display:block}.controls button{flex:0 0 auto}}
+@media print{
+.flag-stripe,.back,.subtitle,.disclaimer,.controls,.scope-note,.check-panel,.mapping,.notes,.detail-panel{display:none!important}
+body{max-width:none;padding:0;background:#fff;color:#000;font-size:12px}
+.layout{display:block}
+.table-wrap{max-height:none;overflow:visible;border:none}
+table{min-width:0;font-size:11px}
+thead{display:table-header-group}
+th,td,caption,thead th,tr.total th,tr.total td,tr.grand th,tr.grand td,tr.section td,tr.contra td{background:#fff!important;color:#000!important}
+th,td{padding:4px 6px}
+input[type=text]{border:none!important;background:transparent!important;padding:0!important;color:#000!important;text-align:right;-webkit-appearance:none;appearance:none}
+tr{break-inside:avoid}
+#printHeader{display:block;margin:0 0 6px;font-size:13px}
+@page{size:A4 landscape;margin:10mm}
+}
+</style>
+</head>
+<body>
+<div class='flag-stripe' aria-hidden='true'></div>
+<p class='back'><a href='/widgets.html' target='_top'>← 返回 Widgets</a> · <a href='/widgets/four-statements.html' target='_blank' rel='noopener'>在新标签页打开本工具</a></p>
+<h1>四表学习/参考 Widget</h1>
+<p class='subtitle'>资产负债表、利润表、现金流量表、所有者权益变动表：结构、项目卡片、科目映射与基础勾稽校验。支持示例数据 / 空白模板切换、直接编辑练习、重置，以及打印当前表 / 另存为 PDF。</p>
+<div class='disclaimer'>参考格式：企业会计准则——一般企业财务报表格式（2019年修订）。本页为<strong>简式、非官方学习模板</strong>，仅用于学习报表结构、项目含义、取数科目与基础勾稽；不构成会计准则解释或审计、税务建议。现金流量表与所有者权益变动表为明确标注的简化展示；未确认内容标待确认，不自行编造规则。</div>
+<div class='controls'>
+  <div class='tabs' id='tabs' role='tablist' aria-label='切换四张报表'></div>
+  <div class='mode-switch' id='modeSwitch' aria-label='数据视图'></div>
+  <button id='resetBtn' type='button'>重置</button>
+  <button id='printBtn' type='button' class='primary'>打印 / 另存为 PDF</button>
+  <p class='scope-note' id='scopeNote'></p>
+</div>
+<div class='layout'>
+  <div class='main'>
+    <div id='printHeader'></div>
+    <div class='table-wrap'><table id='statementTable'></table></div>
+    <section class='check-panel' id='checksPanel' aria-label='勾稽校验'></section>
+    <details class='mapping' id='mappingDetails'>
+      <summary>查看：会计科目 → 报表项目映射表（含运算关系与例外说明）</summary>
+      <div class='table-wrap' id='mappingWrap'></div>
+    </details>
+    <section class='notes' id='notes' aria-label='说明与范围'></section>
+  </div>
+  <aside class='detail-panel' id='detailPanel' aria-label='报表项目卡片'>
+    <div class='detail-head'><strong id='detailTitle'>项目卡片</strong><button id='detailClose' type='button' aria-label='关闭卡片'>×</button></div>
+    <div id='detailBody'><p class='muted'>点击表格中的报表项目（或用 Tab 聚焦后按 Enter），查看项目定义、取数科目、填列规则、运算关系、备抵/重分类/明细分折等例外、易错点、附注提示与一句话业务提示。</p></div>
+  </aside>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const fmt = n => (n == null || !Number.isFinite(Number(n))) ? '—' : Number(n).toLocaleString('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2});
+const esc = s => String(s).replace(/[&<>']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\'':'&#39;'}[c]));
+const S = {
+meta: {ref:'企业会计准则——一般企业财务报表格式（2019年修订）', unit:'元', disclaimer:'简式、非官方学习模板，仅供学习参考。'},
+statements: [
+{id:'bs', tab:'资产负债表', title:'资产负债表（简式）', nature:'时点报表', scope:'资产负债表为时点报表；本页只列常用项目，未列合同资产、使用权资产、投资性房地产、其他综合收益等完整项目。'},
+{id:'is', tab:'利润表', title:'利润表（简式）', nature:'期间报表', scope:'利润表为期间报表；本页展示从营业收入到净利润的简化层次，投资收益、公允价值变动收益、信用减值损失等未展开。'},
+{id:'cf', tab:'现金流量表', title:'现金流量表（直接法·简化展示）', nature:'期间报表', scope:'本页为直接法简化展示；不提供间接法补充资料、多期数据与完整业务案例。'},
+{id:'se', tab:'所有者权益变动表', title:'所有者权益变动表（简化展示）', nature:'期间报表', scope:'本页仅列实收资本、资本公积、盈余公积、未分配利润的核心变动；其他综合收益、专项储备等完整列未展开。'}
+],
+rows: {bs: [
+{id:'bs_sec_a', name:'一、资产', kind:'section'},
+{id:'bs_cash', name:'货币资金', level:1, kind:'item', value:120000, card:'cash'},
+{id:'bs_ar', name:'应收账款', level:1, kind:'item', value:80000, card:'ar'},
+{id:'bs_inv', name:'存货', level:1, kind:'item', value:60000, card:'inv'},
+{id:'bs_oca', name:'其他流动资产', level:1, kind:'item', value:0},
+{id:'bs_total_cur', name:'流动资产合计', level:1, kind:'total', value:260000, calc:'bs_cash + bs_ar + bs_inv + bs_oca', formula:'货币资金 + 应收账款 + 存货 + 其他流动资产'},
+{id:'bs_sec_b', name:'二、非流动资产', kind:'section'},
+{id:'bs_fa', name:'固定资产', level:1, kind:'item', value:200000, card:'fa'},
+{id:'bs_accdep', name:'减：累计折旧', level:2, kind:'contra', value:40000},
+{id:'bs_fa_net', name:'固定资产净额', level:2, kind:'total', value:160000, calc:'bs_fa - bs_accdep', formula:'固定资产 − 累计折旧（本简式未列减值准备）'},
+{id:'bs_total_noncur', name:'非流动资产合计', level:1, kind:'total', value:160000, calc:'bs_fa_net', formula:'固定资产净额'},
+{id:'bs_total_assets', name:'资产总计', level:1, kind:'grand', value:420000, calc:'bs_total_cur + bs_total_noncur', formula:'流动资产合计 + 非流动资产合计'},
+{id:'bs_sec_c', name:'三、负债', kind:'section'},
+{id:'bs_loan_short', name:'短期借款', level:1, kind:'item', value:50000},
+{id:'bs_ap', name:'应付账款', level:1, kind:'item', value:60000, card:'ap'},
+{id:'bs_payroll', name:'应付职工薪酬', level:1, kind:'item', value:10000},
+{id:'bs_total_cur_l', name:'流动负债合计', level:1, kind:'total', value:120000, calc:'bs_loan_short + bs_ap + bs_payroll', formula:'短期借款 + 应付账款 + 应付职工薪酬'},
+{id:'bs_loan_long', name:'长期借款', level:1, kind:'item', value:80000},
+{id:'bs_total_noncur_l', name:'非流动负债合计', level:1, kind:'total', value:80000, calc:'bs_loan_long', formula:'长期借款'},
+{id:'bs_total_liab', name:'负债合计', level:1, kind:'grand', value:200000, calc:'bs_total_cur_l + bs_total_noncur_l', formula:'流动负债合计 + 非流动负债合计'},
+{id:'bs_sec_d', name:'四、所有者权益', kind:'section'},
+{id:'bs_paid', name:'实收资本（或股本）', level:1, kind:'item', value:100000},
+{id:'bs_capres', name:'资本公积', level:1, kind:'item', value:20000},
+{id:'bs_surplus', name:'盈余公积', level:1, kind:'item', value:30000},
+{id:'bs_retained', name:'未分配利润', level:1, kind:'item', value:70000, card:'retained'},
+{id:'bs_total_equity', name:'所有者权益合计', level:1, kind:'grand', value:220000, calc:'bs_paid + bs_capres + bs_surplus + bs_retained', formula:'实收资本 + 资本公积 + 盈余公积 + 未分配利润'}
+],
+is: [
+{id:'is_sec_a', name:'一、营业收入', kind:'section'},
+{id:'is_rev', name:'营业收入', level:1, kind:'item', value:400000, card:'revenue'},
+{id:'is_sec_b', name:'二、营业成本与期间费用（简化）', kind:'section'},
+{id:'is_cost', name:'减：营业成本', level:1, kind:'item', value:280000},
+{id:'is_tax', name:'减：税金及附加', level:1, kind:'item', value:4000},
+{id:'is_sell', name:'减：销售费用', level:1, kind:'item', value:15000},
+{id:'is_admin', name:'减：管理费用', level:1, kind:'item', value:50000},
+{id:'is_rd', name:'减：研发费用', level:1, kind:'item', value:10000},
+{id:'is_fin', name:'减：财务费用', level:1, kind:'item', value:6000},
+{id:'is_op', name:'营业利润', level:1, kind:'total', value:35000, calc:'is_rev - is_cost - is_tax - is_sell - is_admin - is_rd - is_fin', card:'operating_profit', formula:'营业收入 − 营业成本 − 税金及附加 − 销售费用 − 管理费用 − 研发费用 − 财务费用'},
+{id:'is_oi', name:'加：营业外收入', level:1, kind:'item', value:2000},
+{id:'is_oe', name:'减：营业外支出', level:1, kind:'item', value:1000},
+{id:'is_tp', name:'利润总额', level:1, kind:'total', value:36000, calc:'is_op + is_oi - is_oe', formula:'营业利润 + 营业外收入 − 营业外支出'},
+{id:'is_taxexp', name:'减：所得税费用', level:1, kind:'item', value:6000},
+{id:'is_np', name:'净利润', level:1, kind:'grand', value:30000, calc:'is_tp - is_taxexp', formula:'利润总额 − 所得税费用'}
+],
+cf: [
+{id:'cf_sec_a', name:'一、经营活动产生的现金流量（直接法·简化）', kind:'section'},
+{id:'cf_oin', name:'经营活动现金流入', level:1, kind:'item', value:300000},
+{id:'cf_oout', name:'经营活动现金流出', level:1, kind:'item', value:240000},
+{id:'cf_onet', name:'经营活动现金流量净额', level:1, kind:'total', value:60000, calc:'cf_oin - cf_oout', card:'operating_cash', formula:'经营活动现金流入 − 经营活动现金流出'},
+{id:'cf_sec_b', name:'二、投资活动产生的现金流量（简化）', kind:'section'},
+{id:'cf_iin', name:'投资活动现金流入', level:1, kind:'item', value:0},
+{id:'cf_iout', name:'投资活动现金流出', level:1, kind:'item', value:30000},
+{id:'cf_inet', name:'投资活动现金流量净额', level:1, kind:'total', value:-30000, calc:'cf_iin - cf_iout', formula:'投资活动现金流入 − 投资活动现金流出'},
+{id:'cf_sec_c', name:'三、筹资活动产生的现金流量（简化）', kind:'section'},
+{id:'cf_fin', name:'筹资活动现金流入', level:1, kind:'item', value:10000},
+{id:'cf_fout', name:'筹资活动现金流出', level:1, kind:'item', value:0},
+{id:'cf_fnet', name:'筹资活动现金流量净额', level:1, kind:'total', value:10000, calc:'cf_fin - cf_fout', formula:'筹资活动现金流入 − 筹资活动现金流出'},
+{id:'cf_netinc', name:'现金净增加额', level:1, kind:'grand', value:40000, calc:'cf_onet + cf_inet + cf_fnet', formula:'经营活动净额 + 投资活动净额 + 筹资活动净额'},
+{id:'cf_begin', name:'加：期初现金余额', level:1, kind:'item', value:80000},
+{id:'cf_end', name:'期末现金余额', level:1, kind:'grand', value:120000, calc:'cf_begin + cf_netinc', card:'cash_end', formula:'期初现金余额 + 现金净增加额'}
+],
+se: {cols:[
+{id:'paid', n:'实收资本（或股本）'}, {id:'capres', n:'资本公积'}, {id:'surplus', n:'盈余公积'}, {id:'retained', n:'未分配利润'}, {id:'total', n:'所有者权益合计'}
+], rows:[
+{id:'se_begin', name:'一、上年年末余额', level:0, kind:'item', vals:[100000,20000,27000,50000,197000]},
+{id:'se_sec_b', name:'二、本年增减变动金额（简化）', kind:'section'},
+{id:'se_net_profit', name:'（一）综合收益总额（净利润）', level:1, kind:'item', vals:[0,0,0,30000,30000], card:'net_profit'},
+{id:'se_transfer', name:'（二）利润分配——提取盈余公积', level:1, kind:'item', vals:[0,0,3000,-3000,0]},
+{id:'se_dividend', name:'（三）利润分配——对股东的分配', level:1, kind:'item', vals:[0,0,0,-7000,-7000]},
+{id:'se_end', name:'三、本年年末余额', level:0, kind:'grand', vals:[100000,20000,30000,70000,220000]}
+]}},
+cards: {
+cash:{full:1, rt:'直接相加', def:'反映企业库存现金、银行存款和其他货币资金的期末余额。', src:'库存现金、银行存款、其他货币资金', fill:'按期末总账借方余额相加填列。', rel:'货币资金 = 库存现金 + 银行存款 + 其他货币资金', contra:'否（一般无备抵）', det:'一般不需要按明细方向分析；受限资金需单独判断', recls:'一般不需要', single:'单体与合并均适用（合并按合并口径）', simp:'简式未拆分受限资金、银行汇票/本票保证金等口径', pit:'把货币资金直接等同于现金及现金等价物', note:'现金流量表的现金口径可能包括现金等价物，与货币资金可能不同', biz:'销售收款存入银行：银行存款增加，货币资金增加', basis:'一般企业财务报表格式（2019年修订）· 简式参考'},
+ar:{full:1, rt:'按明细分析填列（净额）', def:'反映因销售商品、提供劳务等应收取的款项净额。', src:'应收账款明细借方余额 + 预收账款明细借方余额 − 坏账准备', fill:'按明细科目余额方向分析后填列，通常为借方余额净额。', rel:'应收账款（报表数）= 应收账款明细借方 + 预收账款明细借方 − 坏账准备', contra:'扣除坏账准备', det:'必须按明细余额方向分析，不能仅按总账余额', recls:'预收账款明细借方余额重分类至应收账款', single:'单体与合并均适用；合并需抵销内部往来', simp:'简式未列合同资产、应收款项融资等邻近项目', pit:'直接按总账余额填列；忘记扣坏账准备；未重分类预收明细', note:'附注应结合账龄、坏账准备变动理解', biz:'赊销确认收入但尚未收款：应收账款增加', basis:'一般企业财务报表格式（2019年修订）· 简式参考'},
+inv:{full:1, rt:'汇总相减（净额）', def:'反映期末存货的账面价值。', src:'在途物资、原材料、库存商品、周转材料、生产成本、委托加工物资等 − 存货跌价准备（± 材料成本差异）', fill:'按相关科目期末余额汇总，抵减跌价准备后填列。', rel:'存货 = 存货类科目余额之和 − 存货跌价准备', contra:'扣除存货跌价准备', det:'注意在途、发出商品等列报口径', recls:'需注意受托代销、低值易耗品等范围', single:'单体与合并均适用；合并需抵销内部未实现损益', simp:'简式示例只用一行存货', pit:'忘记抵减跌价准备；把生产成本误当作期间费用', note:'附注应披露存货分类与跌价准备', biz:'购入原材料验收入库：存货增加', basis:'一般企业财务报表格式（2019年修订）· 简式参考'},
+fa:{full:1, rt:'净额填列', def:'反映固定资产原值扣除累计折旧和减值准备后的账面价值。', src:'固定资产、累计折旧、固定资产减值准备', fill:'按固定资产原值减去备抵科目后的净额填列。', rel:'固定资产净额 = 固定资产原值 − 累计折旧 − 固定资产减值准备', contra:'扣除累计折旧、固定资产减值准备', det:'按总账余额抵减，不需要按明细方向', recls:'需与投资性房地产、使用权资产区分', single:'单体与合并均适用', simp:'简式未列在建工程、使用权资产、投资性房地产等', pit:'只填原值不扣折旧；把投资性房地产混入固定资产', note:'附注应披露折旧政策与减值', biz:'购入设备投入使用：固定资产原值增加', basis:'一般企业财务报表格式（2019年修订）· 简式参考'},
+ap:{full:1, rt:'按明细分析填列（重分类）', def:'反映因购买商品、接受劳务等应付未付款项。', src:'应付账款明细贷方余额 + 预付账款明细贷方余额', fill:'按明细科目贷方余额分析填列。', rel:'应付账款（报表数）= 应付账款明细贷方 + 预付账款明细贷方', contra:'否', det:'必须按明细余额方向分析，不能只看总账', recls:'预付账款明细贷方余额重分类至应付账款', single:'单体与合并均适用；合并需抵销内部往来', simp:'简式未列合同负债等邻近项目', pit:'直接按总账余额填列；未重分类预付账款明细', note:'附注应结合账龄和供应商结构理解', biz:'赊购存货尚未付款：应付账款增加', basis:'一般企业财务报表格式（2019年修订）· 简式参考'},
+revenue:{full:1, rt:'发生额相加', def:'反映日常经营活动中确认的营业收入。', src:'主营业务收入 + 其他业务收入（本期发生额）', fill:'按本期发生额填列，不是期末余额。', rel:'营业收入 = 主营业务收入 + 其他业务收入', contra:'否', det:'一般不需要按明细方向', recls:'否', single:'单体与合并均适用；合并需抵销内部交易', simp:'简式未区分金融企业利息收入等口径', pit:'把营业外收入混入营业收入', note:'附注应披露收入确认政策', biz:'销售商品并控制权转移：确认营业收入', basis:'一般企业财务报表格式（2019年修订）· 简式参考'},
+operating_profit:{full:1, rt:'多科目相减/汇总', def:'营业收入扣除营业成本、税金及附加、期间费用等后的经营成果（本页为简化口径）。', src:'营业收入、营业成本、税金及附加、销售费用、管理费用、研发费用、财务费用（以及未展示的其他收益、投资收益、减值损失等）', fill:'按利润表层次计算，不使用单一科目期末余额。', rel:'营业利润 = 营业收入 − 营业成本 − 税金及附加 − 销售费用 − 管理费用 − 研发费用 − 财务费用 + 其他收益等（本页省略后者）', contra:'否', det:'按报表项目逐项计算', recls:'否', single:'单体与合并均适用', simp:'本页仅列常用项目，完整公式还包含其他收益、投资收益、公允价值变动收益、信用/资产减值损失等', pit:'把营业外收支计入营业利润；漏计期间费用', note:'营业利润与利润总额的区分需结合附注', biz:'本期销售毛利扣掉各项费用后形成营业利润', basis:'一般企业财务报表格式（2019年修订）· 简化口径'},
+net_profit:{full:1, rt:'相减', def:'利润总额扣除所得税费用后的净利润。', src:'利润总额、所得税费用（均按本期发生额）', fill:'按期间发生额计算填列。', rel:'净利润 = 利润总额 − 所得税费用', contra:'否', det:'否', recls:'否', single:'单体与合并均适用', simp:'简式未展示持续经营/终止经营净利润拆分', pit:'把净利润直接当作未分配利润增加额（忽略期初数和利润分配）', note:'净利润需与所有者权益变动表衔接', biz:'当期利润总额扣除所得税后形成净利润', basis:'一般企业财务报表格式（2019年修订）· 简式参考'},
+operating_cash:{full:1, rt:'相减', def:'经营活动产生的现金流入减现金流出后的净额。', src:'经营活动现金流入、经营活动现金流出（按现金收付制归集）', fill:'按直接法归集本期现金流入与流出后相减。', rel:'经营活动现金流量净额 = 经营活动现金流入 − 经营活动现金流出', contra:'否', det:'否', recls:'否', single:'单体与合并均适用', simp:'直接法简化展示；不提供间接法补充资料', pit:'把净利润当作经营活动现金流；把投资/筹资收支混入经营', note:'附注补充资料（间接法）本版不做', biz:'收到销售货款属于经营活动现金流入', basis:'一般企业财务报表格式（2019年修订）· 直接法简化展示'},
+cash_end:{full:1, rt:'相加', def:'反映本期现金净增加额与期初余额之和。', src:'期初现金余额、现金净增加额', fill:'按期末余额衔接关系计算。', rel:'期末现金余额 = 期初现金余额 + 现金净增加额', contra:'否', det:'否', recls:'否', single:'单体与合并均适用', simp:'未拆分现金及现金等价物明细', pit:'期末现金余额与资产负债表货币资金直接划等号', note:'现金及现金等价物口径可能与货币资金不同（受限资金等）', biz:'期初现金加上本期现金净增加额，得到期末现金余额', basis:'一般企业财务报表格式（2019年修订）· 简化展示'},
+retained:{full:1, rt:'余额直接填列（含结转）', def:'反映历年累计的未分配利润（或未弥补亏损）。', src:'利润分配——未分配利润余额；年度中间需结合本年利润结转', fill:'按总账余额直接填列；年末应完成本年利润结转。', rel:'期末未分配利润 = 期初未分配利润 + 净利润 − 提取盈余公积 − 利润分配', contra:'否', det:'否（有未弥补亏损时以负数列示）', recls:'否', single:'单体与合并均适用', simp:'简式未展示其他综合收益结转等', pit:'忽略期初数或利润分配；把净利润直接加到上年余额', note:'权益变动表应披露利润分配与未分配利润衔接', biz:'净利润结转后扣除提取盈余公积和股利，形成期末未分配利润', basis:'一般企业财务报表格式（2019年修订）· 简式参考'}
+},mapping: [
+{report:'货币资金', accounts:'库存现金、银行存款、其他货币资金', op:'直接相加', exc:'受限资金、现金及现金等价物口径需单独判断；货币资金 ≠ 现金及现金等价物'},
+{report:'应收账款', accounts:'应收账款明细借方 + 预收账款明细借方 − 坏账准备', op:'净额 / 按明细分析填列', exc:'不能直接按应收账款总账余额填列'},
+{report:'存货', accounts:'在途物资、原材料、库存商品、周转材料、生产成本等 − 存货跌价准备', op:'汇总相减（净额）', exc:'列报范围需确认（发出商品、受托代销等）'},
+{report:'固定资产', accounts:'固定资产 − 累计折旧 − 固定资产减值准备', op:'净额', exc:'投资性房地产、使用权资产应另列'},
+{report:'应付账款', accounts:'应付账款明细贷方 + 预付账款明细贷方', op:'按明细分析 / 重分类相加', exc:'不能只看应付账款总账余额'},
+{report:'未分配利润', accounts:'利润分配——未分配利润（年末含本年利润结转）', op:'余额直接填列', exc:'年度中间需完成本年利润结转'},
+{report:'营业收入', accounts:'主营业务收入 + 其他业务收入', op:'发生额相加', exc:'营业外收入不并入营业收入'},
+{report:'营业成本', accounts:'主营业务成本 + 其他业务成本', op:'发生额相加', exc:'期间费用不计入营业成本'},
+{report:'营业利润', accounts:'营业收入 − 营业成本 − 税金及附加 − 期间费用 + 其他收益等', op:'多科目相减/汇总', exc:'本页为简化口径；完整公式项目更多'},
+{report:'净利润', accounts:'利润总额 − 所得税费用', op:'相减', exc:'利润表按期间发生额，不按期末余额'},
+{report:'经营活动现金流量净额', accounts:'经营活动现金流入 − 经营活动现金流出', op:'相减', exc:'直接法简化；不等于净利润'},
+{report:'现金净增加额', accounts:'经营活动净额 + 投资活动净额 + 筹资活动净额', op:'相加', exc:'现金流量表按现金收付制归集'},
+{report:'期末现金余额', accounts:'期初现金余额 + 现金净增加额', op:'相加', exc:'与资产负债表货币资金可能因现金等价物/受限资金存在差异'},
+{report:'所有者权益合计', accounts:'实收资本 + 资本公积 + 盈余公积 + 未分配利润等', op:'相加', exc:'本页简化；完整表还包含其他综合收益、专项储备等'},
+{report:'期末未分配利润', accounts:'期初未分配利润 + 净利润 − 提取盈余公积 − 对股东的分配', op:'相减/衔接', exc:'注意利润分配顺序与本年利润结转'}
+],
+notes: [
+'参考格式：企业会计准则——一般企业财务报表格式（2019年修订）；本页为简式结构，未展开完整报表项目，且非官方模板。',
+'现金流量表仅做直接法简化展示，不做间接法补充资料；所有者权益变动表仅列核心项目变动，其他综合收益等不展开。',
+'四表一注中的附注不能完全忽略：每个项目卡片均提示是否需附注披露及常见披露内容；本版不提供完整附注。',
+'本版明确不包含：完整业务案例链路、练习模式、多期数据、间接法补充资料、财务比率分析、PNG/JPG 导出、程序化一键 PDF。',
+'所有项目卡片的取数与填列规则均为学习参考；不确定或超出简式范围的内容标注待确认/简化，不自行编造准则条文。'
+]
+};const clone = o => JSON.parse(JSON.stringify(o));
+function makeBlank(src){ const d = clone(src); for(const k in d){ const arr = Array.isArray(d[k]) ? d[k] : d[k].rows; arr.forEach(r => { if(r.value !== undefined) r.value = null; if(r.vals) r.vals = r.vals.map(() => null); }); } return d; }
+const state = { stmt:'bs', mode:'sample', data:{ sample:clone(S.rows), blank:makeBlank(S.rows) } };
+const stmt = () => S.statements.find(s => s.id === state.stmt);
+const rowsOf = () => { const t = state.data[state.mode][state.stmt]; return Array.isArray(t) ? t : t.rows; };
+const rowOf = (stmtId, rowId) => { const t = state.data[state.mode][stmtId]; const arr = Array.isArray(t) ? t : t.rows; return arr.find(r => r.id === rowId); };
+function isNum(v){ return v != null && v !== '' && Number.isFinite(Number(v)); }
+function num(stmtId, rowId){ return rawNum(stmtId, rowId); }
+function sen(rowId, colId){ const cols = S.rows.se.cols; const idx = cols.findIndex(c => c.id === colId); return idx < 0 ? null : seRaw(rowId, idx); }
+function rawNum(stmtId, rowId){ const r = rowOf(stmtId, rowId); if(!r) return null; if(r.calc) return evalCalc(stmtId, r.calc); return isNum(r.value) ? Number(r.value) : null; }
+function evalCalc(stmtId, expr){ const tokens = String(expr || '').match(/[A-Za-z0-9_]+|[+\-]/g) || []; let acc = null, op = '+'; for(const t of tokens){ if(t === '+' || t === '-'){ op = t; continue; } const v = rawNum(stmtId, t); if(!isNum(v)) return null; const n = Number(v); acc = (acc === null) ? n : (op === '+' ? acc + n : acc - n); } return acc; }
+function seRaw(rowId, colIdx){ const r = rowOf('se', rowId); if(!r || !r.vals) return null; const last = S.rows.se.cols.length - 1; if(colIdx === last){ let sum = 0; for(let i = 0; i < last; i++){ const v = seRaw(rowId, i); if(!isNum(v)) return null; sum += Number(v); } return sum; } if(rowId === 'se_end'){ let sum = 0; for(const id of ['se_begin','se_net_profit','se_transfer','se_dividend']){ const v = seRaw(id, colIdx); if(!isNum(v)) return null; sum += Number(v); } return sum; } return isNum(r.vals[colIdx]) ? Number(r.vals[colIdx]) : null; }
+function miss(){ return {status:'missing', detail:'空白模板中相关单元格尚未填写完整，暂不适用校验。', explain:'填写相关项目后可进行简化校验。'}; }
+function pass(detail, explain){ return {status:'pass', detail, explain}; }
+function fail(detail, explain){ return {status:'fail', detail, explain}; }
+const okNum = d => Math.abs(d) < 0.005;
+const CHECKS = [
+{id:'balance', name:'资产 = 负债 + 所有者权益', run(){ const a = num('bs','bs_total_assets'), l = num('bs','bs_total_liab'), e = num('bs','bs_total_equity'); if(![a,l,e].every(isNum)) return miss(); const exp = l + e, d = a - exp; if(okNum(d)) return pass('资产总计 ' + fmt(a) + ' = 负债合计 ' + fmt(l) + ' + 所有者权益合计 ' + fmt(e) + '。', '报表项目等于相关会计科目的和/差；会计恒等式是资产负债表的基础校验。'); return fail('资产总计 ' + fmt(a) + ' ≠ 负债合计 ' + fmt(l) + ' + 所有者权益合计 ' + fmt(e) + '，差额 ' + fmt(d) + '。', '差额通常来自漏填、重复填列、重分类错误或借贷方向错误。'); }},
+{id:'profit', name:'净利润与权益变动表衔接', run(){ const a = num('is','is_np'), b = sen('se_net_profit','retained'); if(![a,b].every(isNum)) return miss(); const d = a - b; if(okNum(d)) return pass('利润表净利润 ' + fmt(a) + ' = 权益变动表净利润（未分配利润列）' + fmt(b) + '。', '净利润应同时进入利润表与所有者权益变动表；示例数据衔接一致。'); return fail('利润表净利润 ' + fmt(a) + ' ≠ 权益变动表净利润列 ' + fmt(b) + '，差额 ' + fmt(d) + '。', '检查利润表净利润计算或权益变动表净利润列填列。'); }},
+{id:'retained', name:'未分配利润期初/期末衔接', run(){ const b = sen('se_begin','retained'), n = sen('se_net_profit','retained'), t = sen('se_transfer','retained'), d = sen('se_dividend','retained'), e = sen('se_end','retained'); if(![b,n,t,d,e].every(isNum)) return miss(); const exp = b + n + t + d; if(okNum(e - exp)) return pass('期末未分配利润 ' + fmt(e) + ' = 期初 ' + fmt(b) + ' + 净利润 ' + fmt(n) + ' − 提取盈余公积 ' + fmt(Math.abs(t)) + ' − 对股东分配 ' + fmt(Math.abs(d)) + '。', '期末未分配利润需衔接期初余额、本期净利润和利润分配。'); return fail('期末未分配利润 ' + fmt(e) + ' ≠ 期初 ' + fmt(b) + ' + 净利润 ' + fmt(n) + ' + 提取/分配净额 ' + fmt(t + d) + '，差额 ' + fmt(e - exp) + '。', '检查利润分配金额、提取盈余公积方向或本年利润结转。'); }},
+{id:'cash', name:'期末现金余额与资产负债表货币资金', run(){ const end = num('cf','cf_end'), bs = num('bs','bs_cash'), beg = num('cf','cf_begin'), inc = num('cf','cf_netinc'); if(![end,bs].every(isNum)) return miss(); const d = end - bs; let inner = true; if(isNum(beg) && isNum(inc)) inner = okNum(inc - (end - beg)); const tail = (isNum(beg) && isNum(inc)) ? '期末−期初 = ' + fmt(end - beg) + '，现金净增加额 = ' + fmt(inc) + '。' : '现金净增加额或期初余额未填全。'; if(okNum(d) && inner) return pass('期末现金余额 ' + fmt(end) + '，资产负债表货币资金 ' + fmt(bs) + '，差额 ' + fmt(d) + '；' + tail, '示例中现金口径与货币资金一致；若不一致，应说明现金及现金等价物口径差异。'); return fail('期末现金余额 ' + fmt(end) + '，资产负债表货币资金 ' + fmt(bs) + '，差额 ' + fmt(d) + '；' + tail, '期末现金余额与货币资金可能因现金等价物、受限资金或填列错误产生差异，需在附注中解释。'); }}
+];
+const tabs = $('#tabs'), modeSwitch = $('#modeSwitch'), resetBtn = $('#resetBtn'), printBtn = $('#printBtn'), table = $('#statementTable'), checksPanel = $('#checksPanel'), mappingWrap = $('#mappingWrap'), notes = $('#notes'), detailPanel = $('#detailPanel'), detailTitle = $('#detailTitle'), detailBody = $('#detailBody'), scopeNote = $('#scopeNote'), printHeader = $('#printHeader');
+function isAutoCell(r, i){ if(stmt().id === 'se'){ return i === S.rows.se.cols.length - 1 || r.id === 'se_end'; } return !!r.calc; }
+function cellValue(r, i){ if(stmt().id === 'se') return seRaw(r.id, i); return rawNum(state.stmt, r.id); }
+function cellHtml(r, i){ const v = cellValue(r, i); if(state.mode === 'sample' || isAutoCell(r, i)) return (v == null) ? '—' : fmt(v); const label = (i < 0) ? r.name : (r.name + ' · ' + S.rows.se.cols[i].n); return `<input type='text' inputmode='decimal' data-row='${r.id}' data-col='${i < 0 ? '' : i}' value='${v == null ? '' : v}' aria-label='${esc(label)}'>`; }
+function renderTabs(){ tabs.innerHTML = S.statements.map(s => `<button type='button' class='tab${s.id === state.stmt ? ' active' : ''}' data-stmt='${s.id}' role='tab' aria-selected='${s.id === state.stmt}'>${s.tab}</button>`).join(''); }
+function renderModes(){ modeSwitch.innerHTML = `<button type='button' data-mode='sample' class='${state.mode === 'sample' ? 'active' : ''}' aria-pressed='${state.mode === 'sample'}'>示例数据</button><button type='button' data-mode='blank' class='${state.mode === 'blank' ? 'active' : ''}' aria-pressed='${state.mode === 'blank'}'>空白模板</button>`; resetBtn.textContent = state.mode === 'sample' ? '恢复示例数据' : '清空练习数据'; }
+function renderTable(){ const st = stmt(), rows = rowsOf(), multi = (st.id === 'se') ? S.rows.se.cols : null; let h = `<caption>${esc(st.title)}（${state.mode === 'sample' ? '示例数据' : '空白模板，可直接编辑'}）· 单位：${S.meta.unit}</caption><thead><tr><th scope='col'>项目</th>`; if(multi){ for(const c of multi) h += `<th scope='col' class='num'>${esc(c.n)}</th>`; } else { h += `<th scope='col' class='num'>金额（元）</th>`; } h += '</tr></thead><tbody>'; for(const r of rows){ if(r.kind === 'section'){ h += `<tr class='section'><td colspan='${multi ? multi.length + 1 : 2}'>${esc(r.name)}</td></tr>`; continue; } const cls = ['item']; if(r.kind === 'contra') cls.push('contra'); if(r.kind === 'total' || r.kind === 'grand') cls.push('total'); if(r.kind === 'grand') cls.push('grand'); h += `<tr class='${cls.join(' ')}' data-id='${r.id}' tabindex='0'><th scope='row' class='lv${r.level || 0}'>${esc(r.name)}</th>`; if(multi){ r.vals.forEach((v, i) => { const auto = isAutoCell(r, i); h += `<td class='num${auto ? ' auto' : ''}'>${cellHtml(r, i)}</td>`; }); } else { const auto = isAutoCell(r, -1); h += `<td class='num${auto ? ' auto' : ''}'>${cellHtml(r, -1)}</td>`; } h += '</tr>'; } h += '</tbody>'; table.innerHTML = h; scopeNote.textContent = st.scope + (state.mode === 'blank' ? ' 加粗的合计/衔接行由已填数据自动汇总；涉及科目明细、备抵、重分类的项目仍需手工填列。' : ''); printHeader.textContent = '四表学习/参考 · ' + st.title + ' · ' + (state.mode === 'sample' ? '示例数据' : '空白模板') + ' · 参考格式：' + S.meta.ref + ' · 简式非官方模板，仅供学习'; }
+function fallbackCard(r){ return {full:0, rt: r.formula ? '按公式汇总' : '按相关总账/明细余额填列', def: r.formula ? (r.name + ' = ' + r.formula) : (r.name + '：简式展示项目；一般按相关科目余额填列，是否需备抵、重分类或明细分折需结合具体科目判断（待确认）。'), rel: r.formula || '待确认', simp:'简式展示，未展开全部明细项目。', basis:'一般企业财务报表格式（2019年修订）· 简式参考'}; }
+const FIELDS = [['def','项目定义'],['src','取数科目'],['fill','填列方向'],['rel','运算关系'],['contra','是否扣除备抵科目'],['det','是否按明细余额分析填列'],['recls','是否涉及重分类'],['single','是否仅单体报表'],['simp','是否简化处理'],['pit','常见易错点'],['note','附注提示'],['biz','一句话典型业务提示（仅助理解）'],['basis','依据/格式版本']];
+function cardHtml(c, r){ let h = '<h3>' + esc(r.name) + '</h3>'; if(c.rt) h += `<span class='op-chip'>运算关系类型：${esc(c.rt)}</span>`; const fields = c.full ? FIELDS : [['def','项目定义'],['rel','运算关系'],['simp','是否简化处理'],['basis','依据/格式版本']]; for(const f of fields){ const k = f[0], label = f[1], v = c[k]; if(v == null || v === '') continue; h += `<div class='cf'><dt>${esc(label)}</dt><dd>${esc(v)}</dd></div>`; } if(!c.full) h += `<p class='simple-note'>简卡：仅列基础说明；关键项目提供完整卡片。本卡为简式学习参考，未穷尽准则原文。</p>`; return h; }
+function openDetail(id){ const r = rowOf(state.stmt, id); if(!r) return; const c = (r.card && S.cards[r.card]) ? S.cards[r.card] : fallbackCard(r); detailTitle.textContent = r.name; detailBody.innerHTML = cardHtml(c, r); detailPanel.classList.add('open'); }
+function closeDetail(){ detailPanel.classList.remove('open'); detailTitle.textContent = '项目卡片'; detailBody.innerHTML = '<p class=muted>点击表格中的报表项目（或用 Tab 聚焦后按 Enter）查看项目卡片。</p>'; }
+function renderChecks(){ let h = '<h2>勾稽校验（简化）</h2><p class=muted>仅做基础勾稽提示，不构成审计结论；不成立只说明哪类关系不成立，不直接给答案。</p>'; for(const c of CHECKS){ const r = c.run(); const badge = r.status === 'pass' ? '通过' : (r.status === 'fail' ? '不成立' : '缺少数据/不适用'); h += `<div class='check ${r.status}'><div class='cname'>${esc(c.name)}<span class='badge ${r.status}'>${badge}</span></div><div class='cdetail'>${esc(r.detail)}</div><div class='cexplain'>${esc(r.explain)}</div></div>`; } checksPanel.innerHTML = h; }
+function renderMapping(){ let h = '<h2>会计科目 → 报表项目映射表</h2><p class=muted>报表项目 ≠ 会计科目：多数项目是若干科目的和/差，并可能涉及备抵、重分类、明细分折与单体/合并口径。</p><table><thead><tr><th scope=col>报表项目</th><th scope=col>涉及会计科目</th><th scope=col>运算关系</th><th scope=col>例外/说明</th></tr></thead><tbody>'; for(const m of S.mapping){ h += `<tr><th scope='row'>${esc(m.report)}</th><td>${esc(m.accounts)}</td><td><strong>${esc(m.op)}</strong></td><td>${esc(m.exc)}</td></tr>`; } h += '</tbody></table>'; mappingWrap.innerHTML = h; }
+function renderNotes(){ notes.innerHTML = '<h2>说明、简化范围与免责声明</h2><ul>' + S.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>'; }
+function refreshAutoCells(){ const st = stmt(); const multi = (st.id === 'se') ? S.rows.se.cols : null; table.querySelectorAll('tbody tr[data-id]').forEach(tr => { const r = rowOf(state.stmt, tr.dataset.id); if(!r) return; if(multi){ const tds = tr.querySelectorAll('td.num'); r.vals.forEach((v, i) => { if(isAutoCell(r, i)){ const val = cellValue(r, i); tds[i].textContent = val == null ? '—' : fmt(val); } }); } else { if(isAutoCell(r, -1)){ const td = tr.querySelector('td.num'); if(td){ const val = cellValue(r, -1); td.textContent = val == null ? '—' : fmt(val); } } } }); }
+function postHeight(){ if(window.parent === window) return; try { const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); window.parent.postMessage({source:'four-statements-widget', type:'fs-resize', height:h}, '*'); } catch(e) {} }
+tabs.addEventListener('click', e => { const b = e.target.closest('button[data-stmt]'); if(!b) return; state.stmt = b.dataset.stmt; renderTabs(); renderTable(); postHeight(); });
+modeSwitch.addEventListener('click', e => { const b = e.target.closest('button[data-mode]'); if(!b) return; state.mode = b.dataset.mode; renderModes(); renderTable(); renderChecks(); refreshAutoCells(); postHeight(); });
+resetBtn.addEventListener('click', () => { state.data[state.mode] = state.mode === 'sample' ? clone(S.rows) : makeBlank(S.rows); renderTable(); renderChecks(); refreshAutoCells(); postHeight(); });
+printBtn.addEventListener('click', () => window.print());
+$('#detailClose').addEventListener('click', closeDetail);
+table.addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if(tr && !e.target.closest('input')) openDetail(tr.dataset.id); });
+table.addEventListener('keydown', e => { if((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-id]')){ e.preventDefault(); openDetail(e.target.dataset.id); } });
+table.addEventListener('input', e => { const inp = e.target.closest('input[data-row]'); if(!inp) return; const r = rowOf(state.stmt, inp.dataset.row); if(!r) return; const raw = inp.value.trim(); const n = (raw === '') ? null : Number(raw); const val = Number.isFinite(n) ? n : null; if(inp.dataset.col === ''){ r.value = val; } else { r.vals[Number(inp.dataset.col)] = val; } renderChecks(); refreshAutoCells(); postHeight(); });
+window.addEventListener('resize', postHeight);
+renderTabs(); renderModes(); renderTable(); renderChecks(); renderMapping(); renderNotes(); postHeight();
+setTimeout(postHeight, 150);
+})();
+</script>
+</body>
+</html>
