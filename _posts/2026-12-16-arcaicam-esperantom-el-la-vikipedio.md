@@ -8,7 +8,7 @@ last_modified_at: 2026-12-16
 
 <!--more-->
 
-Arcaicam Esperantom（Esperante: *Arĥaika Esperanto*，中文可译作「古代世界语」）是 Manuel Halvelik 设计的一种世界语古体计划方言。这里是我从 Vikipedio（世界语维基百科）存档的 PDF，共 10 页，并配有一个静态 PDF 阅读器，可以在页面内直接翻页、缩放和下载。
+> Arcaicam Esperantom（Esperante: *Arĥaika Esperanto*，中文可译作「古体世界语」）是 Manuel Halvelik 设计的一种世界语古体计划方言。这里是我从 Vikipedio（世界语维基百科）存档的 PDF，共 10 页，并配有一个静态 PDF 阅读器，可以在页面内直接翻页、缩放和下载。
 
 <div class="pdf-reader-wrap">
   <iframe
