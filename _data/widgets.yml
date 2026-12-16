@@ -29,3 +29,10 @@
   link: /widgets/math-symbol-converter.html
   description: "Convert plain Latin letters into 13 Unicode mathematical fonts (script, Fraktur, double-struck, etc.)"
   date: 2026-12-15
+
+
+- name: 'Four Financial Statements Widget'
+  ruby: '四表学习/参考'
+  link: /widgets/four-statements.html
+  description: '资产负债表、利润表、现金流量表、所有者权益变动表的结构、项目卡片、科目映射与基础勾稽校验（简式，仅供学习）'
+  date: 2026-12-16
