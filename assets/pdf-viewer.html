@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 阅读器</title>
+<style>
+:root {
+  --bg: #eceff3;
+  --panel: #ffffff;
+  --text: #24292f;
+  --muted: #6b7280;
+  --border: #d0d7de;
+  --link: #2f6fb2;
+  --link-hover: #b04a75;
+  --btn-bg: #f2f4f7;
+  --btn-hover: #e2e8f0;
+  --viewer-bg: #525659;
+  --page-shadow: rgba(0, 0, 0, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181c;
+    --panel: #1f2229;
+    --text: #e9e9ee;
+    --muted: #9aa0ab;
+    --border: #343844;
+    --link: #7fc4f5;
+    --link-hover: #f7b8cb;
+    --btn-bg: #2a2d36;
+    --btn-hover: #3a3f4b;
+    --viewer-bg: #111318;
+    --page-shadow: rgba(0, 0, 0, 0.6);
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  z-index: 2;
+}
+.viewer-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+.viewer-site-link {
+  flex: 0 0 auto;
+  color: var(--link);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--btn-bg);
+}
+.viewer-site-link:hover {
+  color: var(--link-hover);
+  border-color: var(--link-hover);
+}
+.viewer-title {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.viewer-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+button.viewer-btn {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+button.viewer-btn:hover:not(:disabled) { background: var(--btn-hover); }
+button.viewer-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.page-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+#page-input {
+  width: 48px;
+  height: 32px;
+  padding: 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  text-align: center;
+  font-size: 13px;
+}
+#page-input:focus {
+  outline: 2px solid var(--link);
+  border-color: transparent;
+}
+.zoom-label {
+  min-width: 48px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.viewer-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  margin: 0 2px;
+}
+.viewer-open {
+  color: var(--link);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.viewer-open:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.viewer-main {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 18px;
+  background: var(--viewer-bg);
+  -webkit-overflow-scrolling: touch;
+}
+.viewer-main:focus { outline: none; }
+.message {
+  max-width: 640px;
+  margin: 8vh auto;
+  padding: 18px 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.message h2 { margin-top: 0; font-size: 18px; }
+.message code {
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.page-stage {
+  margin: 0 auto;
+  width: max-content;
+}
+.pdf-page {
+  display: block;
+  background: #ffffff;
+  box-shadow: 0 4px 18px var(--page-shadow);
+}
+.native-frame {
+  display: block;
+  width: 100%;
+  height: 82vh;
+  border: 0;
+  background: #ffffff;
+  border-radius: 6px;
+}
+[hidden] { display: none !important; }
+
+@media (max-width: 640px) {
+  .viewer-header { padding: 6px 8px; gap: 6px; }
+  .viewer-heading { flex: 1 1 100%; }
+  .viewer-tools { width: 100%; gap: 5px; }
+  .viewer-open { margin-left: auto; }
+  .viewer-main { padding: 12px 8px; }
+  .message { margin: 4vh auto; }
+}
+</style>
+</head><body>
+<header class="viewer-header">
+  <div class="viewer-heading">
+    <a class="viewer-site-link" id="site-link" href="/" title="返回 Xiāqiú's Website">🏠</a>
+    <div class="viewer-title" id="doc-title">PDF 阅读器</div>
+  </div>
+  <div class="viewer-tools">
+    <button class="viewer-btn" id="prev-btn" type="button" disabled title="上一页（←）" aria-label="上一页">‹</button>
+    <span class="page-box">第 <input id="page-input" type="text" inputmode="numeric" value="1" aria-label="页码" disabled> / <span id="page-count">…</span> 页</span>
+    <button class="viewer-btn" id="next-btn" type="button" disabled title="下一页（→）" aria-label="下一页">›</button>
+    <span class="viewer-sep" aria-hidden="true"></span>
+    <button class="viewer-btn" id="zoom-out-btn" type="button" disabled title="缩小（-）" aria-label="缩小">−</button>
+    <button class="viewer-btn" id="fit-btn" type="button" disabled title="适应宽度（F）">适宽</button>
+    <button class="viewer-btn" id="zoom-in-btn" type="button" disabled title="放大（+）" aria-label="放大">＋</button>
+    <span class="zoom-label" id="zoom-label">—</span>
+    <span class="viewer-sep" aria-hidden="true"></span>
+    <a class="viewer-open" id="open-link" target="_blank" rel="noopener" hidden>新标签页打开 ↗</a>
+  </div>
+</header>
+
+<main class="viewer-main" id="viewer-main" tabindex="0" aria-live="polite">
+  <div class="message" id="message">正在加载 PDF 阅读器…</div>
+  <div class="page-stage" id="stage" hidden></div>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var PDFJS_CDNS = [
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+    'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
+  ];
+  var WORKER_URLS = [
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
+    'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+  ];
+
+  var params = new URLSearchParams(window.location.search);
+  var rawFile = params.get('file') || '';
+  var pdfUrl = null;
+  if (rawFile) {
+    try {
+      pdfUrl = new URL(rawFile, window.location.origin).href;
+    } catch (e) {
+      pdfUrl = rawFile;
+    }
+  }
+
+  var els = {
+    siteLink: document.getElementById('site-link'),
+    docTitle: document.getElementById('doc-title'),
+    prev: document.getElementById('prev-btn'),
+    next: document.getElementById('next-btn'),
+    pageInput: document.getElementById('page-input'),
+    pageCount: document.getElementById('page-count'),
+    zoomOut: document.getElementById('zoom-out-btn'),
+    fit: document.getElementById('fit-btn'),
+    zoomIn: document.getElementById('zoom-in-btn'),
+    zoomLabel: document.getElementById('zoom-label'),
+    openLink: document.getElementById('open-link'),
+    main: document.getElementById('viewer-main'),
+    message: document.getElementById('message'),
+    stage: document.getElementById('stage')
+  };
+
+  var state = {
+    doc: null,
+    page: 1,
+    pageCount: 0,
+    fitScale: 1,
+    zoomFactor: 1,
+    renderTask: null,
+    currentPage: null
+  };
+
+  function clamp(n, min, max) {
+    return Math.min(Math.max(n, min), max);
+  }
+
+  function isEditable(el) {
+    if (!el || !el.tagName) return false;
+    var tag = el.tagName.toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || el.isContentEditable;
+  }
+
+  function updateChrome() {
+    els.pageInput.value = state.page;
+    els.pageCount.textContent = state.pageCount || '…';
+    els.pageInput.disabled = !state.doc;
+    els.prev.disabled = !state.doc || state.page <= 1;
+    els.next.disabled = !state.doc || !state.pageCount || state.page >= state.pageCount;
+    els.zoomOut.disabled = !state.doc;
+    els.fit.disabled = !state.doc;
+    els.zoomIn.disabled = !state.doc;
+    if (state.doc && state.currentPage) {
+      els.zoomLabel.textContent = Math.round(state.fitScale * state.zoomFactor * 100) + '%';
+    } else {
+      els.zoomLabel.textContent = '—';
+    }
+  }
+
+  function setMessage(html) {
+    els.message.innerHTML = html;
+    els.message.hidden = false;
+    els.stage.hidden = true;
+  }
+
+  function showStage() {
+    els.message.hidden = true;
+    els.stage.hidden = false;
+  }
+
+  function fileNameFromUrl(url) {
+    try {
+      var name = url.split('/').pop() || 'PDF';
+      return decodeURIComponent(name).replace(/\.pdf$/i, '');
+    } catch (e) {
+      return 'PDF';
+    }
+  }
+
+  function syncHash() {
+    if (!state.doc) return;
+    try {
+      history.replaceState(null, '', '#page=' + state.page);
+    } catch (e) {}
+  }
+
+  function scrollCenter() {
+    els.main.scrollTop = 0;
+    els.main.scrollLeft = Math.max(0, (els.main.scrollWidth - els.main.clientWidth) / 2);
+  }
+
+  function showNoFile() {
+    els.openLink.hidden = true;
+    setMessage(
+      '<h2>📄 PDF 阅读器</h2>' +
+      '<p>请通过 <code>?file=</code> 参数指定 PDF 路径，例如：</p>' +
+      '<p><code>/assets/pdf-viewer.html?file=/assets/pdfs/example.pdf</code></p>' +
+      '<p><a href="/">← 返回 Xiāqiú&#39;s Website</a></p>'
+    );
+  }
+
+  function showFallback(detail) {
+    if (!pdfUrl) return;
+    els.openLink.hidden = false;
+    els.stage.hidden = false;
+    els.stage.style.width = '100%';
+    els.stage.style.maxWidth = '100%';
+    els.stage.innerHTML = '';
+
+    var frame = document.createElement('iframe');
+    frame.src = pdfUrl;
+    frame.className = 'native-frame';
+    frame.title = 'PDF 原文';
+    els.stage.appendChild(frame);
+
+    els.message.hidden = false;
+    els.message.textContent = '⚠️ 增强阅读器加载失败，已尝试使用浏览器内置 PDF 查看器。';
+    if (detail) {
+      els.message.textContent += '（' + detail + '）';
+    }
+    var link = document.createElement('a');
+    link.href = pdfUrl;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = '直接打开 PDF';
+    els.message.appendChild(document.createTextNode(' 也可以'));
+    els.message.appendChild(link);
+    els.message.appendChild(document.createTextNode('。'));
+  }
+
+  function loadScript(src, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      var settled = false;
+      script.src = src;
+      script.async = true;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        script.remove();
+        reject(new Error('加载超时'));
+      }, timeoutMs);
+      script.onload = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve();
+      };
+      script.onerror = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        script.remove();
+        reject(new Error('脚本加载失败'));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  async function renderPage(num) {
+    if (!state.doc) return;
+    num = clamp(num, 1, state.pageCount);
+
+    if (state.renderTask) {
+      try { state.renderTask.cancel(); } catch (e) {}
+      state.renderTask = null;
+    }
+
+    state.page = num;
+    state.currentPage = null;
+    updateChrome();
+    syncHash();
+    showStage();
+    els.stage.style.width = '';
+    els.stage.style.maxWidth = '';
+    els.stage.innerHTML = '';
+
+    var page;
+    try {
+      page = await state.doc.getPage(num);
+    } catch (err) {
+      showFallback(err && err.message ? err.message : '页面加载失败');
+      return;
+    }
+    state.currentPage = page;
+
+    var base = page.getViewport({ scale: 1 });
+    var available = Math.max(260, els.main.clientWidth - 40);
+    state.fitScale = available / base.width;
+    var scale = state.fitScale * state.zoomFactor;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var viewport = page.getViewport({ scale: scale });
+
+    var canvas = document.createElement('canvas');
+    canvas.className = 'pdf-page';
+    canvas.width = Math.max(1, Math.floor(viewport.width * dpr));
+    canvas.height = Math.max(1, Math.floor(viewport.height * dpr));
+    canvas.style.width = Math.floor(viewport.width) + 'px';
+    canvas.style.height = Math.floor(viewport.height) + 'px';
+    canvas.setAttribute('aria-label', '第 ' + num + ' 页，共 ' + state.pageCount + ' 页');
+    els.stage.appendChild(canvas);
+
+    var ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) {
+      showFallback('Canvas 不可用');
+      return;
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    var transform = dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null;
+    state.renderTask = page.render({ canvasContext: ctx, viewport: viewport, transform: transform });
+    try {
+      await state.renderTask.promise;
+    } catch (err) {
+      if (err && err.name === 'RenderingCancelledException') return;
+      showFallback(err && err.message ? err.message : '页面渲染失败');
+      return;
+    }
+    state.renderTask = null;
+    updateChrome();
+    scrollCenter();
+  }
+  async function boot() {
+    if (!pdfUrl) {
+      showNoFile();
+      return;
+    }
+
+    els.openLink.href = pdfUrl;
+    els.openLink.hidden = false;
+    if (window.self !== window.top) {
+      els.siteLink.hidden = true;
+    }
+
+    var libIndex = -1;
+    for (var i = 0; i < PDFJS_CDNS.length; i++) {
+      try {
+        await loadScript(PDFJS_CDNS[i], 12000);
+        if (window.pdfjsLib) {
+          libIndex = i;
+          break;
+        }
+      } catch (e) {}
+    }
+    if (libIndex < 0 || !window.pdfjsLib) {
+      showFallback('无法从 CDN 加载 PDF.js');
+      return;
+    }
+
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URLS[libIndex];
+
+    try {
+      els.docTitle.textContent = '正在打开 PDF…';
+      var doc = await window.pdfjsLib.getDocument({ url: pdfUrl }).promise;
+      state.doc = doc;
+      state.pageCount = doc.numPages;
+
+      var title = '';
+      try {
+        var meta = await doc.getMetadata();
+        if (meta && meta.info && meta.info.Title) title = meta.info.Title;
+      } catch (e) {}
+      if (!title) title = fileNameFromUrl(pdfUrl);
+
+      els.docTitle.textContent = title;
+      document.title = title + ' · PDF 阅读器';
+
+      var start = 1;
+      var m = /(?:^|[&#])page=(\d+)/.exec(window.location.hash || '');
+      if (m) start = parseInt(m[1], 10);
+
+      await renderPage(clamp(start, 1, state.pageCount));
+    } catch (err) {
+      showFallback(err && err.message ? err.message : 'PDF 打开失败');
+    }
+  }
+
+  els.prev.addEventListener('click', function () { renderPage(state.page - 1); });
+  els.next.addEventListener('click', function () { renderPage(state.page + 1); });
+  els.pageInput.addEventListener('change', function () {
+    var n = parseInt(els.pageInput.value, 10);
+    if (!isFinite(n)) n = state.page;
+    renderPage(n);
+  });
+  els.pageInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      els.pageInput.blur();
+    }
+  });
+  els.zoomOut.addEventListener('click', function () {
+    state.zoomFactor = clamp(state.zoomFactor / 1.2, 0.5, 4);
+    renderPage(state.page);
+  });
+  els.fit.addEventListener('click', function () {
+    state.zoomFactor = 1;
+    renderPage(state.page);
+  });
+  els.zoomIn.addEventListener('click', function () {
+    state.zoomFactor = clamp(state.zoomFactor * 1.2, 0.5, 4);
+    renderPage(state.page);
+  });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (!state.doc) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { renderPage(state.page); }, 150);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isEditable(e.target)) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      renderPage(state.page - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      renderPage(state.page + 1);
+    } else if (e.key === '+' || e.key === '=') {
+      e.preventDefault();
+      state.zoomFactor = clamp(state.zoomFactor * 1.2, 0.5, 4);
+      renderPage(state.page);
+    } else if (e.key === '-') {
+      e.preventDefault();
+      state.zoomFactor = clamp(state.zoomFactor / 1.2, 0.5, 4);
+      renderPage(state.page);
+    } else if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      state.zoomFactor = 1;
+      renderPage(state.page);
+    }
+  });
+
+  var touchStartX = null;
+  var touchStartY = null;
+  els.main.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  els.main.addEventListener('touchend', function (e) {
+    if (touchStartX === null) return;
+    var touch = e.changedTouches[0];
+    var dx = touch.clientX - touchStartX;
+    var dy = touch.clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) renderPage(state.page + 1);
+      else renderPage(state.page - 1);
+    }
+  }, { passive: true });
+
+  boot();
+})();
+</script>
+</body>
+</html>
