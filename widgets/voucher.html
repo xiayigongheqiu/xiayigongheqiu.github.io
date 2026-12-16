@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>记账凭证</title>
+<style>
+  :root {
+    --bg: #ffffff; --bg-soft: #f5f7fa; --card: #ffffff; --text: #2b2b2e; --muted: #6b7280;
+    --border: #e5e7eb; --link: #2f6fb2; --link-hover: #b04a75;
+    --flag-blue: #5bcefa; --flag-pink: #f5a9b8;
+    --btn-bg: #2f6fb2; --btn-text: #ffffff; --btn-hover: #b04a75;
+    --btn2-bg: #eef1f6; --btn2-text: #333333;
+    --th: #f5f7fa; --ok: #1a7f37; --bad: #c0392b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181c; --bg-soft: #21242c; --card: #1f2229; --text: #e9e9ee; --muted: #9aa0ab;
+      --border: #343844; --link: #7fc4f5; --link-hover: #f7b8cb;
+      --btn-bg: #7fc4f5; --btn-text: #101319; --btn-hover: #f7b8cb;
+      --btn2-bg: #2a2d36; --btn2-text: #e9e9ee;
+      --th: #242830; --ok: #4ade80; --bad: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    max-width: 860px; margin: 0 auto; padding: 32px 20px;
+    background: var(--bg); color: var(--text);
+  }
+  .flag-stripe {
+    height: 5px; margin: -32px -20px 28px;
+    background: linear-gradient(90deg,
+      var(--flag-blue) 0%, var(--flag-blue) 20%,
+      var(--flag-pink) 20%, var(--flag-pink) 40%,
+      #ffffff 40%, #ffffff 60%,
+      var(--flag-pink) 60%, var(--flag-pink) 80%,
+      var(--flag-blue) 80%, var(--flag-blue) 100%);
+  }
+  .back { font-size: 14px; margin-bottom: 14px; }
+  .back a { color: var(--link); text-decoration: none; }
+  .back a:hover { color: var(--link-hover); }
+  h1 { font-size: 20px; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  button {
+    padding: 9px 18px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600;
+    cursor: pointer; background: var(--btn-bg); color: var(--btn-text);
+  }
+  button:hover { background: var(--btn-hover); }
+  button.secondary { background: var(--btn2-bg); color: var(--btn2-text); }
+  button.secondary:hover { background: var(--border); }
+  .voucher { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 18px; }
+  .v-title { text-align: center; font-size: 22px; font-weight: 700; letter-spacing: 10px; margin: 0 0 16px; }
+  .v-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; margin-bottom: 12px; font-size: 14px; }
+  input {
+    padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-soft); color: var(--text); font-size: 14px; font-family: inherit;
+  }
+  input:focus { outline: 2px solid var(--link); border-color: transparent; }
+  #v-att { width: 64px; }
+  table.vt { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .vt th, .vt td { border: 1px solid var(--border); padding: 0; }
+  .vt th { background: var(--th); font-weight: 600; padding: 8px 6px; text-align: center; font-size: 13px; }
+  .vt td input { width: 100%; border: none; border-radius: 0; background: transparent; padding: 8px; }
+  .vt td input:focus { outline: none; background: var(--bg-soft); }
+  .vt td.amt input { text-align: right; }
+  .vt td.op { width: 46px; text-align: center; }
+  .vt td.op button { padding: 4px 10px; font-size: 13px; border-radius: 6px; background: transparent; color: var(--bad); border: 1px solid var(--border); }
+  .vt td.op button:hover { background: var(--bad); color: #fff; }
+  .vt tfoot td { background: var(--th); font-weight: 700; text-align: right; padding: 8px 10px; }
+  .vt tfoot td:first-child { text-align: center; }
+  .vt tfoot #status { text-align: center; font-size: 13px; }
+  #status.ok { color: var(--ok); }
+  #status.bad { color: var(--bad); }
+  .sig { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 24px; font-size: 13px; }
+  .sig .cell { flex: 1 1 110px; text-align: center; }
+  .sig .cell .blank { height: 26px; border-bottom: 1px solid var(--border); }
+  .v-note { margin-top: 18px; font-size: 12px; color: var(--muted); text-align: center; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.7; }
+  @media print {
+    @page { size: A4 portrait; margin: 15mm; }
+    .no-print { display: none !important; }
+    body { max-width: none; padding: 0; background: #fff; color: #000; }
+    .voucher { border: 1px solid #000; border-radius: 0; padding: 10mm 8mm; }
+    .v-title, .v-meta, .v-note { color: #000; }
+    .vt th, .vt td { border: 1px solid #000; color: #000; background: #fff !important; }
+    .vt td input { border: none; background: transparent !important; color: #000; }
+    #status.ok, #status.bad { color: #000; }
+    .sig .cell .blank { border-bottom: 1px solid #000; }
+  }
+</style>
+</head>
+<body>
+
+<div class="flag-stripe no-print"></div>
+<p class="back no-print"><a href="https://xiayigongheqiu.github.io/">← 返回虾球's Website</a></p>
+
+<h1 class="no-print">记账凭证填写工具</h1>
+<p class="subtitle no-print">通用记账凭证 · 借贷平衡校验 · 打印 / 另存为 PDF（学习/参考，非正式凭证）</p>
+
+<div class="toolbar no-print">
+  <button id="add-btn" type="button">+ 添加分录行</button>
+  <button id="reset-btn" type="button" class="secondary">重置</button>
+  <button id="print-btn" type="button" class="secondary">打印 / 另存为 PDF</button>
+</div>
+
+<div class="voucher">
+  <p class="v-title">记 账 凭 证</p>
+  <div class="v-meta">
+    <label>日期 <input type="date" id="v-date"></label>
+    <label>凭证字号 <input type="text" id="v-no" placeholder="如：记-001"></label>
+    <label>附件 <input type="text" id="v-att" inputmode="numeric" value="0"> 张</label>
+  </div>
+  <table class="vt">
+    <thead>
+      <tr>
+        <th style="width:29%">摘要</th><th style="width:25%">会计科目</th>
+        <th style="width:20%">借方金额</th><th style="width:20%">贷方金额</th>
+        <th class="no-print op">操作</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+    <tfoot>
+      <tr>
+        <td>合计</td>
+        <td id="status" class="ok">平衡</td>
+        <td id="sum-d">￥ 0.00</td>
+        <td id="sum-c">￥ 0.00</td>
+        <td class="no-print op"></td>
+      </tr>
+    </tfoot>
+  </table>
+  <div class="sig">
+    <div class="cell"><div>制单</div><div class="blank"></div></div>
+    <div class="cell"><div>审核</div><div class="blank"></div></div>
+    <div class="cell"><div>出纳</div><div class="blank"></div></div>
+    <div class="cell"><div>记账</div><div class="blank"></div></div>
+    <div class="cell"><div>会计主管</div><div class="blank"></div></div>
+  </div>
+  <p class="v-note">学习/参考，非正式凭证</p>
+</div>
+
+<p class="hint no-print">
+  说明：金额按两位小数实时合计；借贷相等显示“平衡”（绿），不等显示差额（红）。
+  仅剩 1 行分录时，“删除”会清空该行而不是删掉。打印时自动隐藏工具栏与删除列，强制白底黑字。
+</p>
+
+<script>
+(function () {
+  'use strict';
+  var tbody = document.getElementById('tbody');
+  var statusEl = document.getElementById('status');
+  var sumD = document.getElementById('sum-d');
+  var sumC = document.getElementById('sum-c');
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  document.getElementById('v-date').value = today();
+
+  function fmt(n) {
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function rowHtml() {
+    return '<tr>' +
+      '<td><input type="text" placeholder="摘要"></td>' +
+      '<td><input type="text" placeholder="科目"></td>' +
+      '<td class="amt"><input type="text" inputmode="decimal" class="f-d"></td>' +
+      '<td class="amt"><input type="text" inputmode="decimal" class="f-c"></td>' +
+      '<td class="op no-print"><button type="button" class="del">删除</button></td>' +
+      '</tr>';
+  }
+
+  function addRow() {
+    tbody.insertAdjacentHTML('beforeend', rowHtml());
+    recalc();
+    sendH();
+  }
+
+  function num(el) {
+    var v = parseFloat(el.value);
+    return isFinite(v) ? v : 0;
+  }
+
+  function recalc() {
+    var rows = tbody.querySelectorAll('tr');
+    var dsum = 0, csum = 0;
+    for (var i = 0; i < rows.length; i++) {
+      dsum += num(rows[i].querySelector('.f-d'));
+      csum += num(rows[i].querySelector('.f-c'));
+    }
+    sumD.textContent = '￥ ' + fmt(dsum);
+    sumC.textContent = '￥ ' + fmt(csum);
+    if (Math.abs(dsum - csum) < 0.005) {
+      statusEl.textContent = '平衡';
+      statusEl.className = 'ok';
+    } else {
+      statusEl.textContent = '差 ' + fmt(Math.abs(dsum - csum));
+      statusEl.className = 'bad';
+    }
+  }
+
+  function delRow(btn) {
+    var tr = btn.closest('tr');
+    if (tbody.rows.length <= 1) {
+      var ins = tr.querySelectorAll('input');
+      for (var i = 0; i < ins.length; i++) ins[i].value = '';
+    } else {
+      tr.remove();
+    }
+    recalc();
+    sendH();
+  }
+
+  tbody.addEventListener('click', function (e) {
+    var b = e.target.closest('button.del');
+    if (b) delRow(b);
+  });
+  tbody.addEventListener('input', function () { recalc(); sendH(); });
+
+  document.getElementById('add-btn').addEventListener('click', addRow);
+  document.getElementById('reset-btn').addEventListener('click', function () {
+    if (!confirm('确定要重置吗？当前填写内容将被清空。')) return;
+    document.getElementById('v-date').value = today();
+    document.getElementById('v-no').value = '';
+    document.getElementById('v-att').value = '0';
+    tbody.innerHTML = rowHtml();
+    recalc();
+    sendH();
+  });
+  document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+
+  function sendH() {
+    var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    try { parent.postMessage({ source: 'voucher-widget', type: 'voucher-resize', height: h }, '*'); } catch (err) {}
+  }
+
+  addRow();
+  window.addEventListener('resize', sendH);
+})();
+</script>
+</body>
+</html>
