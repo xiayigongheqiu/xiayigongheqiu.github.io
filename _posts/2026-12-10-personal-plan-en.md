@@ -76,7 +76,7 @@ We don't chase dual certs; we just aim to be certified. Mechanism:
 3. **Conditional Fallback (60% overlap)**: CPA *Economic Law* ↔ CTA *Tax-related Legal Services* (requires adding Administrative Law).
 4. **Partial Fallback**: CPA *Accounting*/*FM* ↔ CTA *Financial & Accounting*.
 5. **No Fallback (Must Endure)**: CPA *Auditing*/*Corporate Strategy* (CTA has no equivalents; must retake next year if failed).
-6. **Validity Reminder**: CPA Professional Stage single-subject scores are valid for 5 rolling years (first pass in 2028 valid until 2033; planned wrap-up in Aug 2030 leaves ample buffer); CTA single-subject also 5 years rolling. CPA Comprehensive Stage has no time limit.
+6. **Validity Reminder**: CPA Professional Stage single-subject scores are valid for 5 rolling years (first pass in 2028 valid until 2032; planned wrap-up in Aug 2030 leaves ample buffer); CTA single-subject also 5 years rolling. CPA Comprehensive Stage has no time limit.
 
 ---
 
