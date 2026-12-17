@@ -11,6 +11,8 @@ last_modified_at: 2026-12-17
 > **Note on MBTI**: MBTI (ISTP-T) is only a reference for energy allocation and behavioral patterns, not an absolute label.
 >
 > **v3 Revision Notes**: CTA is now the primary certificate and hard target for graduate school; CPA is the high-value stretch goal, attempted every year but allowed to extend beyond graduation. The 2028 five-subject plan is kept as a deliberate trial run.
+>
+> *Remember to get an ID photo in October 2027 for the graduation application, the Postgraduate Entrance Examination, CPA&CTA registration, and enrollment registration.*
 
 ## I. Core Positioning
 
