@@ -10,9 +10,7 @@ last_modified_at: 2026-12-17
 
 > **Note on MBTI**: MBTI (ISTP-T) is only a reference for energy allocation and behavioral patterns, not an absolute label.
 >
-> **v3 Revision Notes**: CTA is now the primary certificate and hard target for graduate school; CPA is the high-value stretch goal, attempted every year but allowed to extend beyond graduation. The 2028 five-subject plan is kept as a deliberate trial run.
->
-> *Remember to get a beautiful ID photo in October 2027 for the graduation application, the Postgraduate Entrance Examination, CPA&CTA registration, and enrollment registration.*
+> **v4 Revision Notes**: CTA remains the certificate to secure during graduate school; CPA is elevated from a stretch goal to a co-priority best-effort certificate. Both are planned and attempted seriously, but dual certification is not guaranteed: CTA has a graduate-school deadline, while CPA may extend beyond graduation.
 
 ## I. Core Positioning
 
@@ -22,7 +20,7 @@ last_modified_at: 2026-12-17
 - **Goal hierarchy**:
   1. **Degree is the baseline**: master's degree + thesis/defense; credit, required activity, and thesis milestones cannot yield to certificates.
   2. **CTA is the certificate to secure during graduate school**: all 5 subjects; target Nov 2029, hard deadline Nov 2030.
-  3. **CPA is the high-value stretch goal**: at least one subject attempted every year during graduate school while the Professional Stage is incomplete; no pass-count KPI; may extend beyond graduation, and early scores may expire.
+  3. **CPA is a co-priority best-effort certificate**: attempt at least 2 subjects per year while the Professional Stage is incomplete; reduce to 1 only when the CTA deadline or a degree milestone collides; no pass-count KPI; CPA may extend beyond graduation. Dual certification is an aspiration, not a commitment.
   4. **Side project is a long-term reminder**, not a core time commitment during exam years.
 - **Credential facts**: CTA = Tax Law I, Tax Law II, Tax-related Legal Services, Financial & Accounting, Tax Agency Practice (5 subjects). CPA = 6 Professional subjects + Comprehensive Stage. No official mutual exemption; knowledge overlap is not automatic passing.
 - **Tool & language stack**: Advanced Excel (Power Query/Pivot), one BI tool (Power BI/Tableau), basic SQL; CET-6 550+ or equivalent, 20 min of English financial reports/10-K daily, and the ability to explain an analysis in English. Keep these as low-pressure habits during exam sprints.
@@ -47,34 +45,34 @@ timeline
          : Sep - Enrollment
          : Nov - CTA Tax Law I + Tax Law II + Tax-related Legal Services
     2029 : Spring - Thesis topic
-         : Aug - CPA Accounting + Financial Cost Management (conditional)
+         : Aug - CPA Accounting + Financial Cost Management (planned attempt)
          : Nov - CTA target completion
-    2030 : Aug - CPA Auditing + Corporate Strategy (optional)
+    2030 : Aug - CPA Auditing + Corporate Strategy (if CTA complete; optional)
          : Nov - CTA hard deadline
          : Thesis and defense preparation
     2031 : Thesis defense and graduation
          : Aug - CPA Comprehensive (after graduation, if Professional Stage complete)
 ```
 
-| Year | CTA (primary) | CPA (stretch) | Degree & other |
+| Year | CTA (primary, deadline-bound) | CPA (co-priority, best effort) | Degree & other |
 |---|---|---|---|
-| **2028** | Tax Law I + Tax Law II + Tax-related Legal Services (core, Nov) | Tax Law + Economic Law (trial, Aug) | Full-time prep after retest; enrollment Sep |
-| **2029** | Financial & Accounting + Tax Agency Practice, plus any remaining subjects; target all passed by Nov | Accounting + Financial Cost Management (max 2; conditional; Accounting first if only one) | Thesis topic in spring; proposal in early fall |
-| **2030** | 0 planned; retake only if needed by Nov (hard deadline) | Auditing + Corporate Strategy only if CTA is complete and bandwidth allows; otherwise one low-cost attempt | Thesis/defense; job-market details flexible |
+| **2028** | Tax Law I + Tax Law II + Tax-related Legal Services (core, Nov) | Tax Law + Economic Law (first CPA tranche, Aug) | Full-time prep after retest; enrollment Sep. Sit all five; if prep collides, protect CTA three and CPA Tax Law; CPA Economic Law is optional |
+| **2029** | Financial & Accounting + Tax Agency Practice, plus any remaining subjects; target all passed by Nov | Accounting + Financial Cost Management (planned attempt, max 2; if CTA remaining ≥3, keep Accounting only; if ≥4, one low-cost attempt) | Thesis topic in spring; proposal in early fall |
+| **2030** | 0 planned; retake only if needed by Nov hard deadline | Auditing + Corporate Strategy if CTA is complete; if a CTA retake is needed, one low-cost CPA subject | Thesis/defense; 2030 summer internship takes precedence over CPA attempts |
 | **2031** | 0 | Comprehensive in Aug after graduation if Professional Stage complete; otherwise continue later | Thesis defense; graduation June |
 
-- **2028 — trial year**: sit all five subjects. Priority: CTA three > CPA Tax Law > CPA Economic Law. CTA three are the main investment; CPA two are exploratory. Use CPA Tax Law for the framework and CTA Tax Law I/II for depth; keep materials consistent. After the Aug CPA exam, switch fully to CTA. Record hours, mock scores, and exam feel for 2029.
-- **2029 — collision year**: if CTA remaining ≤2 and the first round of CTA Financial & Accounting is done before summer, CPA may attempt Accounting + Financial Cost Management. If CTA remaining ≥3 or the first round is behind, limit CPA to Accounting (or one subject); if CTA remaining ≥4, keep only one low-cost CPA attempt. Sep–Nov prioritizes CTA Tax Agency Practice subjective cases and full revision. Any remaining CTA subject in 2030 is retaken in Nov; CPA yields.
+- **2028 — parallel start year**: sit all five subjects. CTA three and CPA Tax Law are the protected core; CPA Economic Law is the flexible item. If preparation collides, protect CTA three and CPA Tax Law first. Use CPA Tax Law for the framework and CTA Tax Law I/II for depth; keep materials consistent. After the Aug CPA exam, switch fully to CTA. Record hours, mock scores, and exam feel for 2029.
+- **2029 — collision year**: CPA Accounting + Financial Cost Management is a planned attempt, not a bonus. If CTA remaining ≤2 and the first round of CTA Financial & Accounting is done before summer, attempt both CPA subjects; if CTA remaining ≥3 or the first round is behind, keep Accounting only; if CTA remaining ≥4, keep one low-cost CPA attempt. Sep–Nov prioritizes CTA Tax Agency Practice subjective cases and full revision. Any remaining CTA subject in 2030 is retaken in Nov; CPA yields.
 
-## IV. Operational Mechanism: CTA Priority, CPA Extendable
+## IV. Operational Mechanism: CTA and CPA as Parallel Best Effort (No Dual-Certificate Guarantee)
 
-1. **Annual baseline**: CTA — plan at least 2 subjects per year until all 5 are complete; target Nov 2029, hard deadline Nov 2030. CPA — register and sit at least one subject every year during graduate school while the Professional Stage is incomplete; generally 1–2 per year; no pass-count KPI.
-2. **CPA subject order**: 2028 Tax Law + Economic Law → 2029 Accounting + Financial Cost Management (max 2) → 2030 Auditing + Corporate Strategy (if CTA complete and bandwidth allows) → Comprehensive after Professional Stage (no time limit). If only one CPA subject is possible in 2029, prefer Accounting.
+1. **Annual baseline**: CTA — at least 2 subjects per year until all 5 are complete; target Nov 2029, hard deadline Nov 2030. CPA — at least 2 subjects attempted per year while the Professional Stage is incomplete; reduce to 1 only when the CTA deadline or a degree milestone collides; no pass-count KPI. CPA may extend beyond graduation. Dual certification is not guaranteed; do not delay CTA or the thesis for CPA.
+2. **CPA subject order**: 2028 Tax Law + Economic Law → 2029 Accounting + Financial Cost Management (max 2; if CTA remaining ≥3, keep Accounting only) → 2030 Auditing + Corporate Strategy (if CTA complete; if a CTA retake is needed, one subject only) → Comprehensive after Professional Stage (no time limit). If only one CPA subject is possible in 2029, prefer Accounting.
 3. **Registration, validity, and expiry**: CPA registration in April; CTA registration in May–July (makeup in early Aug; confirm annual notices). Fees are option cost, but "registered" is not "prepared"; sitting an underprepared CPA subject for real exam experience is acceptable under the annual attempt rule. CPA Professional Stage and CTA single-subject scores each roll over 5 years; if early CPA scores expire, accept re-taking rather than squeezing CTA or the degree.
 4. **Overlap map**: CPA Tax Law ↔ CTA Tax Law I/II/Tax Agency Practice — high overlap, different depth and exam style; CPA Accounting/FM ↔ CTA Financial & Accounting — partial; CPA Economic Law ↔ CTA Tax-related Legal Services — partial; CPA Auditing/Corporate Strategy — no CTA equivalent.
 
 ## V. Career, Side Project & Sustainability
 
-- **Career**: keep Management Accounting/FP&A primary and Tax Compliance secondary, but leave the job-market battlefield, internships, and autumn recruitment details flexible until 2029. Let exam results, courses, and opportunities decide the final emphasis. Protect data, Excel/BI/SQL, and English as transferable capabilities.
+- **Career**: keep Management Accounting/FP&A primary and Tax Compliance secondary, but leave the job-market battlefield, internships, and autumn recruitment details flexible until 2029. Let exam results, courses, and opportunities decide the final emphasis. Protect data, Excel/BI/SQL, and English as transferable capabilities. The 2030 summer internship takes precedence over CPA attempts.
 - **Side project**: a long-term reminder, not a second exam. Help LGBTQ+ people with plain-language financial knowledge through text, charts, handbooks, or other formats; a virtual-persona/VTuber route may be considered later. Keep it pseudonymous and separate from real-name job search; low-cost, batchable, pausable; no 1:1 consulting, instant replies, or emotional labor; public/anonymous cases only. Before certification, label content as personal study notes; after certification, stay within education/popularization and confirm practice compliance. Treat a VTuber route, if tried, as a small post-CTA experiment due to its real-time time and emotional demands.
-- **Mindset**: no need to over-explain identity; let competence speak. Use short feedback loops (past papers after each chapter, Excel replication). Accept imperfection: degrees and certificates are tools, not shackles. Keep sleep, exercise, and health checkups/follow-ups as non-compressible calendar nodes on par with exams.
+- **Mindset**: no need to over-explain identity; let competence speak. Use short feedback loops (past papers after each chapter, Excel replication). Accept imperfection: degrees and certificates are tools, not shackles. Keep sleep, exercise, and health checkups/follow-ups as non-compressible calendar nodes on par with exams. Remember to get a beautiful passport-style ID photo in October 2027 for the graduation application, the Postgraduate Entrance Examination, CPA and CTA registration, and enrollment registration.
