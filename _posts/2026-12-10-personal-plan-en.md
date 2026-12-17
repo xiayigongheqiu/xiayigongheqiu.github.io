@@ -2,109 +2,77 @@
 layout: post
 title: "Personal Academic & Career Development Plan"
 date: 2026-12-10
-tags: [计划]
+tags: [plan]
 last_modified_at: 2026-12-17
 ---
 
 <!--more-->
 
-> **Note on MBTI**: MBTI (ISTP-T) serves only as a reference framework to understand energy allocation and behavioral patterns, assisting in task breakdown and emotion management. It is not an absolute label limiting personal growth.
+> **Note on MBTI**: MBTI (ISTP-T) is only a reference for energy allocation and behavioral patterns, not an absolute label.
 >
-> **v2 Revision Notes**: Re-aligned timeline based on **enrollment in Sept 2028** (3-year program, graduating June 2031); corrected the Autumn Recruitment anchor (main battlefield is Year 3 Fall); added the CPA Comprehensive Stage, English baseline, the dual CPA/CTA registration mechanism, and fallback plans.
+> **v3 Revision Notes**: CTA is now the primary certificate and hard target for graduate school; CPA is the high-value stretch goal, attempted every year but allowed to extend beyond graduation. The 2028 five-subject plan is kept as a deliberate trial run.
 
-## I. Core Positioning & Skill Tree
+## I. Core Positioning
 
-- **Traits**: MtF, ISTP-T (Logical and pragmatic, excels at troubleshooting and data analysis, extremely averse to meaningless repetitive processes and emotional labor).
-- **Background**: Undergraduate degree in Accounting.
-- **Long-term Vision**: Build a composite skill moat of "financial data dissection + tax compliance + economic law". Route = **Academic Master's in Business Administration + CPA or CTA (prioritizing Management Accounting over Financial Accounting) + LGBTQ+ Support**. Primary career: **Management Accounting/Financial Planning & Analysis (FP&A/Finance BP)**; secondary: Tax Compliance. Side hustle: Pure text/chart-based financial pitfall-avoidance guides and pragmatic support for sexual minorities (e.g., ID & social security/financial planning, workplace survival checklists).
-- **Academic Goal**: Master of Management (120200, <ruby>Accounting<rt>120201</rt></ruby> related) at the Business School of University of Jinan. Enrolled Sept 2028, expected graduation June 2031 (subject to the actual curriculum; if 2.5 years, shift the entire timeline forward by half a year).
-- **Certification Route**: **CPA as the primary goal, CTA as an equivalent fallback and safety net**. Pass whatever is achievable to avoid the "must-have-both" internal friction. Note: CPA certification = 6 Professional subjects + **Comprehensive Stage**.
-- **Hardcore Tool Stack**: Advanced Excel (Power Query/Pivot), at least one BI tool (Power BI / Tableau), basic SQL (practice on Nowcoder). The "second face" for financial analysis roles.
-- **English Baseline (New)**: CET-6 550+; read English financial reports/10-K for 20 mins daily (feeds side hustle material); able to explain a business analysis clearly in English during interviews. The implicit threshold for foreign enterprise FP&A.
+- **Traits**: MtF, ISTP-T — logical, pragmatic, strong at troubleshooting and data analysis; averse to meaningless repetition and emotional labor.
+- **Background**: Self-study (non-full-time) accounting bachelor's degree (graduation expected 2027; eligible for CPA/CTA). Full-time academic master's in Business Administration (120200), Accounting research direction (120201), Business School, University of Jinan. Enrolled Sep 2028; 3-year program; expected graduation June 2031. No admission Plan B; the plan assumes the Dec 2027 entrance exam and Sep 2028 enrollment.
+- **Long-term vision**: "financial data analysis + tax compliance + economic law". Primary career: Management Accounting / FP&A / Finance BP; secondary: Tax Compliance. Side project: plain-language financial guides and practical support for LGBTQ+ people; format left open.
+- **Goal hierarchy**:
+  1. **Degree is the baseline**: master's degree + thesis/defense; credit, required activity, and thesis milestones cannot yield to certificates.
+  2. **CTA is the certificate to secure during graduate school**: all 5 subjects; target Nov 2029, hard deadline Nov 2030.
+  3. **CPA is the high-value stretch goal**: at least one subject attempted every year during graduate school while the Professional Stage is incomplete; no pass-count KPI; may extend beyond graduation, and early scores may expire.
+  4. **Side project is a long-term reminder**, not a core time commitment during exam years.
+- **Credential facts**: CTA = Tax Law I, Tax Law II, Tax-related Legal Services, Financial & Accounting, Tax Agency Practice (5 subjects). CPA = 6 Professional subjects + Comprehensive Stage. No official mutual exemption; knowledge overlap is not automatic passing.
+- **Tool & language stack**: Advanced Excel (Power Query/Pivot), one BI tool (Power BI/Tableau), basic SQL; CET-6 550+ or equivalent, 20 min of English financial reports/10-K daily, and the ability to explain an analysis in English. Keep these as low-pressure habits during exam sprints.
 
----
+## II. Degree & Study Strategy
 
-## II. Curriculum & Course Strategy (All courses completed in Year 1)
+- **Degree is non-negotiable**: 3 years full-time; complete credits (≥34), frontier lectures (≥10 attendances, ≥2 presentations), social/innovation practice, midterm, thesis, and defense. Thesis work from proposal to defense is generally ≥1 year. Verify the 2028 cohort handbook after enrollment.
+- **After-enrollment checks**: confirm the actual timetable (do not assume Years 2–3 are course-free; the published plan does not state that all courses are completed in Year 1), whether make-up courses apply (a self-study bachelor's is normally not "equivalent academic ability"; confirm with the school), the Business School's innovation-outcome standard for degree award, and English waiver eligibility (CET-6 ≥480 or IELTS 6.5/TOEFL 85 within 3 years before enrollment, subject to school rules). Leave course buffer in 2029–2030.
+- **Thesis anchors**: topic exploration in spring 2029; proposal in early fall 2029 (target no later than Oct 2029, subject to school rules). If the supervisor supports it, choose a topic at the intersection of accounting and tax/management accounting.
+- **Course strategy**: do not chase 90+ at the expense of certificates, but verify scholarship and degree thresholds instead of assuming "70+ is enough". Use past papers and Excel replication for short feedback loops.
 
-Since all courses are compressed into Year 1, leaving Years 2 and 3 course-free, the strategy is:
+## III. Timeline 2028–2031
 
-1. **Year 1 Core Strategy**: "Pass is enough" for hardcore required courses. For electives, besides *Advanced Financial Accounting* and *Advanced Financial Management*, **strongly recommend adding *Decision Theory and Methods* and *Advanced Management Accounting*** to serve the management accounting skill stack.
-2. **GPA Boundary (Minor Adjustment)**: Academic scholarships look at Year 1 grades, and some SOE online applications have GPA thresholds—"**70+ is enough, don't work overtime for 90**" is more cost-effective than "60 is enough"; study for certs in the back row of academic classes.
-3. **Time Window Management**: Within the first two weeks of enrollment, get the syllabus, mark "non-compressible nodes" (midterms, finals, big assignments), and reverse-plan fragmented study time for certs. If overloaded, take fewer cert exams—never crash on two fronts.
-4. **Early Mentor Selection (New)**: Secure a mentor specializing in *Cost Control/Management Accounting/Business-Finance Integration* immediately upon enrollment; bind your thesis topic to their projects to halve thesis risk.
-5. **All-out Sprint in Years 2 & 3**: No course load; full-time internships, final cert battles, and thesis completion.
+```mermaid
+timeline
+    title Key Anchors
+    2027 : Dec - Postgraduate entrance exam
+    2028 : Mar-Apr - Retest
+         : Apr - CPA registration
+         : May-Jul - CTA registration
+         : Aug - CPA Tax Law + Economic Law
+         : Sep - Enrollment
+         : Nov - CTA Tax Law I + Tax Law II + Tax-related Legal Services
+    2029 : Spring - Thesis topic
+         : Aug - CPA Accounting + Financial Cost Management (conditional)
+         : Nov - CTA target completion
+    2030 : Aug - CPA Auditing + Corporate Strategy (optional)
+         : Nov - CTA hard deadline
+         : Thesis and defense preparation
+    2031 : Thesis defense and graduation
+         : Aug - CPA Comprehensive (after graduation, if Professional Stage complete)
+```
 
----
-
-## III. Timeline from Pre-Year 1 to Year 3 (2028 Dynamic Execution Version)
-
-**Core Logic**: Pre-Year 1 (Post-Admission Interview in 2028 to Sept) is short. Schedule **CPA *Tax Law* + *Economic Law* or *Strategy*** (Strategy is easier; substitute if short on time). **Register for both CPA and CTA in the first half of the year**; take CPA in Aug, and take CTA subjects overlapping with the CPA subjects in Nov, **ensuring at least two passes per year**. Leverage Year 1 courses, wrap up the Professional Stage in Year 2 while securing a return offer from a summer internship, fight the main Autumn Recruitment battle in Year 3 Fall, and take the Comprehensive Stage in Aug of the graduation year.
-
-**Key Anchors (New)**:
-
-| Anchor | Time |
-| :--- | :--- |
-| Postgraduate Entrance Exam | Dec 2027 |
-| Admission Interview | Mar–Apr 2028 |
-| CPA Registration | Apr each year |
-| CTA Registration (incl. makeup) | May–Jul each year (makeup in early Aug) |
-| CPA Exam | Late Aug each year |
-| CTA Exam | Nov each year |
-| Summer Internship Applications | Year 1 Spring (Feb–Apr 2029) |
-| Resume & Portfolio Ready | Before May 2030 |
-| Autumn Recruitment Early Batch | Jul–Aug 2030 (overlaps with CPA wrap-up, selective application) |
-| **Autumn Recruitment Main Battlefield** | **Sept–Nov 2030 (Year 3 Fall)** |
-| Spring Recruitment Fallback | Mar–May 2031 (Year 3 Spring) |
-| CPA Comprehensive Stage | Aug 2031 (post-graduation, no time limit) |
-
-| Time | CPA Progress | CTA Progress | Notes / Key Constraints |
+| Year | CTA (primary) | CPA (stretch) | Degree & other |
 |---|---|---|---|
-| **2028** (Mar–Aug pre-entry; Sep–Dec Y1 Fall) | Tax Law + Economic Law/Strategy (choose one; Economic Law first); exam in Aug | Tax I + Tax II (Tax-related Law optional; if added, keep only CPA Tax Law); exam in Nov | Start in Mar after retest; Aug CPA, Nov CTA; optional law tradeoff; prioritize coursework/advisor |
-| **2029** (Jan–Jun Y1 Spring; Jul–Aug Summer; Sep–Dec Y2 Fall) | Accounting + Financial Management; exam in Aug; light Accounting preview in spring | Remaining 2–3 subjects (Tax Practice + Financial Accounting + Tax-related Law if not taken); exam in Nov; normally cap at 2, 3 only if 2028 passed Tax-related Law | Busiest year; overlap is not equivalent; start thesis topic/proposal prep in Y2 Fall (per school schedule) |
-| **2030** (Jan–Jun Y2 Spring; Jul–Aug Summer; Sep–Dec Y3 Fall) | Remaining CPA professional subjects (Audit + Strategy/Economic Law if not passed); exam in Aug | Wrap-up / 0; if Tax-related Law not passed, retake in Nov | Finish CPA in Aug; CTA only law retake; Y2 summer internship priority over early recruiting; thesis proposal/midterm on time |
-| **2031** (Jan–Jun Y3 Spring) | 0; thesis/defense first | 0; CTA should be complete | Blind review/defense first; CPA comprehensive after graduation (4–6 weeks), no impact on onboarding |
+| **2028** | Tax Law I + Tax Law II + Tax-related Legal Services (core, Nov) | Tax Law + Economic Law (trial, Aug) | Full-time prep after retest; enrollment Sep |
+| **2029** | Financial & Accounting + Tax Agency Practice, plus any remaining subjects; target all passed by Nov | Accounting + Financial Cost Management (max 2; conditional; Accounting first if only one) | Thesis topic in spring; proposal in early fall |
+| **2030** | 0 planned; retake only if needed by Nov (hard deadline) | Auditing + Corporate Strategy only if CTA is complete and bandwidth allows; otherwise one low-cost attempt | Thesis/defense; job-market details flexible |
+| **2031** | 0 | Comprehensive in Aug after graduation if Professional Stage complete; otherwise continue later | Thesis defense; graduation June |
 
----
+- **2028 — trial year**: sit all five subjects. Priority: CTA three > CPA Tax Law > CPA Economic Law. CTA three are the main investment; CPA two are exploratory. Use CPA Tax Law for the framework and CTA Tax Law I/II for depth; keep materials consistent. After the Aug CPA exam, switch fully to CTA. Record hours, mock scores, and exam feel for 2029.
+- **2029 — collision year**: if CTA remaining ≤2 and the first round of CTA Financial & Accounting is done before summer, CPA may attempt Accounting + Financial Cost Management. If CTA remaining ≥3 or the first round is behind, limit CPA to Accounting (or one subject); if CTA remaining ≥4, keep only one low-cost CPA attempt. Sep–Nov prioritizes CTA Tax Agency Practice subjective cases and full revision. Any remaining CTA subject in 2030 is retaken in Nov; CPA yields.
 
-## IV. "CPA Priority, CTA Fallback" Operational Mechanism
+## IV. Operational Mechanism: CTA Priority, CPA Extendable
 
-We don't chase dual certs; we just aim to be certified. Mechanism:
+1. **Annual baseline**: CTA — plan at least 2 subjects per year until all 5 are complete; target Nov 2029, hard deadline Nov 2030. CPA — register and sit at least one subject every year during graduate school while the Professional Stage is incomplete; generally 1–2 per year; no pass-count KPI.
+2. **CPA subject order**: 2028 Tax Law + Economic Law → 2029 Accounting + Financial Cost Management (max 2) → 2030 Auditing + Corporate Strategy (if CTA complete and bandwidth allows) → Comprehensive after Professional Stage (no time limit). If only one CPA subject is possible in 2029, prefer Accounting.
+3. **Registration, validity, and expiry**: CPA registration in April; CTA registration in May–July (makeup in early Aug; confirm annual notices). Fees are option cost, but "registered" is not "prepared"; sitting an underprepared CPA subject for real exam experience is acceptable under the annual attempt rule. CPA Professional Stage and CTA single-subject scores each roll over 5 years; if early CPA scores expire, accept re-taking rather than squeezing CTA or the degree.
+4. **Overlap map**: CPA Tax Law ↔ CTA Tax Law I/II/Tax Agency Practice — high overlap, different depth and exam style; CPA Accounting/FM ↔ CTA Financial & Accounting — partial; CPA Economic Law ↔ CTA Tax-related Legal Services — partial; CPA Auditing/Corporate Strategy — no CTA equivalent.
 
-0. **Dual Registration Front-loading (Key)**: Every year in the first half, **register for both CPA (Apr) and CTA (May–Jul, makeup in early Aug)**. Treat the CTA registration fee (~¥90/subject) as an option premium. After CPA exams in late Aug, decide whether to take CTA in Nov based on **self-assessment**—CPA results are released in mid-to-late Nov, too late for decisions.
-1. **Annual Baseline Principle**: Pass at least two subjects per year. Two CPA subjects in Aug; if failed, two CTA subjects in Nov as a safety net.
-2. **Perfect Fallback (90% overlap)**: CPA *Tax Law* ↔ CTA *Tax Law I*, *Tax Law II*, *Tax Agency Practice* (Note: *Tax Agency Practice* is CTA's hardest subject with subjective cases; budget separately).
-3. **Conditional Fallback (60% overlap)**: CPA *Economic Law* ↔ CTA *Tax-related Legal Services* (requires adding Administrative Law).
-4. **Partial Fallback**: CPA *Accounting*/*FM* ↔ CTA *Financial & Accounting*.
-5. **No Fallback (Must Endure)**: CPA *Auditing*/*Corporate Strategy* (CTA has no equivalents; must retake next year if failed).
-6. **Validity Reminder**: CPA Professional Stage single-subject scores are valid for 5 rolling years (first pass in 2028 valid until 2032; planned wrap-up in Aug 2030 leaves ample buffer); CTA single-subject also 5 years rolling. CPA Comprehensive Stage has no time limit.
+## V. Career, Side Project & Sustainability
 
----
-
-## V. Career Path & Psychological Construction
-
-### 5.1 Career Positioning: Management Accounting First (FP&A/Finance BP)
-
-- **Core Satisfaction**: No rote memorization of clauses; core work is pulling data, building models, and variance analysis. Finding business loopholes and cost overrun sources perfectly fits ISTP.
-- **Prioritize Management over Financial Accounting**: Job selection, course selection, thesis topics, and internships all tilt towards "analysis/control"; treat accounting roles as a springboard, not the destination.
-- **Avoid Pure Accounting**: During interviews, proactively ask about the ratio of "anomaly detection/modeling" to "process execution". Avoid roles that are purely invoice processing and pipeline declarations.
-- **Resume Formula**: Master of Management + CPA/CTA X subjects passed + Proficient in Power BI/Advanced Excel + Internship experience in business analysis and cost breakdown + English (CET-6 550+).
-- **Pre-Recruitment Quantified KPIs (New)**: CPA Professional Stage 6 subjects (planned wrap-up 2030.8) or CTA ≥3 subjects; Internships ≥2 (at least 1 analytical); Portfolio ≥2 (BI dashboard + business analysis report); SQL Nowcoder practice; optionally take Power BI PL-300 (lifetime valid).
-
-### 5.2 Side Hustle: Content Output, No Emotional Labor
-
-- Start with **text, checklists, charts**: contract clause dissection, micro-studio cost and tax pitfall-avoidance guides, and **pragmatic support content for sexual minorities** (ID & social security/financial planning, workplace survival checklists), mutually feeding with main career skills.
-- **Compliance Tip**: Before certification, label content as "Personal Study Notes"; do not provide professional advice under the title of "CPA/CTA" to avoid platform throttling and practice compliance risks.
-- **Never** expand the side hustle into "companion-style consulting" requiring instant responses and high emotional investment.
-
-### 5.3 Mindset & Identity Management
-
-- **No Need for Over-explanation**: Since there is currently no intention to change legal gender, no need to proactively explain or justify. Let grades, certs, and offers speak; make professional competence your hardest armor.
-- **Establish Short Feedback Loops**: ISTP easily gets bored with long-cycle prep. After each chapter, do past papers immediately, or replicate formulas in Excel. Use the instant gratification of "solving a problem" to drive yourself, rather than relying on willpower.
-- **Accept Imperfection**: If the sunk cost of a subject (like CPA *Accounting*) is too high, decisively stop losses and switch to CTA or retake next year. Certificates are tools, not shackles.
-- **Self-Care on the Calendar (New)**: Schedule regular checkups/follow-ups (if any), sleep, and exercise as "non-compressible nodes" on par with finals and big assignments. Prep + Internship + Thesis is a long war; endurance is key.
-
-### 5.4 Risk Fallback Plans (Failed Admission & Route Switching)
-
-- <s>**Failed Initial Exam (2027.12)**: Three choices—① Transfer/Adjustment (extremely competitive for Accounting academic master's, set a bottom-line school in advance); ② Gap year + Cert prep (CPA Professional Stage requires no work experience, failing doesn't interrupt the cert line); ③ Direct employment + Cert prep.</s>
-- **Continuous CPA failures with good CTA progress**: Decisively switch CTA to the main line to complete the designed "equivalent fallback" without internal friction.
-- Having a "losing card you can afford" makes you dare to go all out.
+- **Career**: keep Management Accounting/FP&A primary and Tax Compliance secondary, but leave the job-market battlefield, internships, and autumn recruitment details flexible until 2029. Let exam results, courses, and opportunities decide the final emphasis. Protect data, Excel/BI/SQL, and English as transferable capabilities.
+- **Side project**: a long-term reminder, not a second exam. Help LGBTQ+ people with plain-language financial knowledge through text, charts, handbooks, or other formats; a virtual-persona/VTuber route may be considered later. Keep it pseudonymous and separate from real-name job search; low-cost, batchable, pausable; no 1:1 consulting, instant replies, or emotional labor; public/anonymous cases only. Before certification, label content as personal study notes; after certification, stay within education/popularization and confirm practice compliance. Treat a VTuber route, if tried, as a small post-CTA experiment due to its real-time time and emotional demands.
+- **Mindset**: no need to over-explain identity; let competence speak. Use short feedback loops (past papers after each chapter, Excel replication). Accept imperfection: degrees and certificates are tools, not shackles. Keep sleep, exercise, and health checkups/follow-ups as non-compressible calendar nodes on par with exams.
