@@ -3,7 +3,7 @@ layout: post
 title: "The Study Plan (120203K)"
 date: 2026-08-16
 tags: [计划]
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-18
 ---
 
 <!--more-->
@@ -14,19 +14,19 @@ last_modified_at: 2026-12-04
 |---|---|---|---|
 |1|15040|Xi Thoughts|*Exempted*[^1]|
 |2|15043|Modern Chinese History|2027-10|
-|3|15044|Marxism|2027-04|
+|3|15044|Marxism|*Learning*|
 |4|13000|English|2027-10|
-|5|00160|Auditing|2027-04|
+|5|00160|Auditing|*Learning*|
 |6|13683|Management|2027-10|
-|7|13887|Economics|2027-04|
+|7|13887|Economics|*Learning*|
 |8|13751|Acct Theory|*Passed*|
-|9|13140|Financial Acct|2027-04|
+|9|13140|Financial Acct|*Learning*|
 |10|04184|Linear Algebra|*Passed*|
 |11|08119|Mgt Acct|*Passed*|
-|12|13752|Acct IS|*Passed*|
-|13|13750|Acct Case Analysis|2027|
-|14|14034|Internal Audit|2027|
-|15|10625|Taxation Acct|2027|
+|12|13752|AIS|*Passed*|
+|13|13750|Acct Case Analysis|*Learning*|
+|14|14034|Internal Audit|*Learning*|
+|15|10625|Tax Acct|*Learning*|
 |16|06999|Thesis[^2]|2027|
 
 [山东省高等教育自学考试在校生实践课程考核各试点专业课程设置表](https://sce.sdufe.edu.cn/info/1125/3371.htm)
