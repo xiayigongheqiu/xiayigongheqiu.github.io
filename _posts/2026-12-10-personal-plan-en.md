@@ -3,14 +3,14 @@ layout: post
 title: "Personal Academic & Career Development Plan"
 date: 2026-12-10
 tags: [计划]
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 ---
 
 <!--more-->
 
 > **Note on MBTI**: MBTI (ISTP-T) is only a reference for energy allocation and behavioral patterns, not an absolute label.
 >
-> **v4 Revision Notes**: CTA remains the certificate to secure during graduate school; CPA is elevated from a stretch goal to a co-priority best-effort certificate. Both are planned and attempted seriously, but dual certification is not guaranteed: CTA has a graduate-school deadline, while CPA may extend beyond graduation.
+> **v4 Revision Notes**: CTA remains the certificate to secure during graduate school; CPA is elevated from a stretch goal to a co-priority best-effort certificate. Both are planned and attempted seriously, but dual certification is an aspiration instead of a commitment: CTA has a graduate-school deadline, while CPA may extend beyond graduation.
 
 ## I. Core Positioning
 
@@ -64,7 +64,7 @@ timeline
 - **2028 — parallel start year**: sit all five subjects. CTA three and CPA Tax Law are the protected core; CPA Economic Law is the flexible item. If preparation collides, protect CTA three and CPA Tax Law first. Use CPA Tax Law for the framework and CTA Tax Law I/II for depth; keep materials consistent. After the Aug CPA exam, switch fully to CTA. Record hours, mock scores, and exam feel for 2029.
 - **2029 — collision year**: CPA Accounting + Financial Cost Management is a planned attempt, not a bonus. If CTA remaining ≤2 and the first round of CTA Financial & Accounting is done before summer, attempt both CPA subjects; if CTA remaining ≥3 or the first round is behind, keep Accounting only; if CTA remaining ≥4, keep one low-cost CPA attempt. Sep–Nov prioritizes CTA Tax Agency Practice subjective cases and full revision. Any remaining CTA subject in 2030 is retaken in Nov; CPA yields.
 
-## IV. Operational Mechanism: CTA and CPA as Parallel Best Effort (No Dual-Certificate Guarantee)
+## IV. Operational Mechanism: CTA and CPA as Parallel Best Effort
 
 1. **Annual baseline**: CTA — at least 2 subjects per year until all 5 are complete; target Nov 2029, hard deadline Nov 2030. CPA — at least 2 subjects attempted per year while the Professional Stage is incomplete; reduce to 1 only when the CTA deadline or a degree milestone collides; no pass-count KPI. CPA may extend beyond graduation. Dual certification is not guaranteed; do not delay CTA or the thesis for CPA.
 2. **CPA subject order**: 2028 Tax Law + Economic Law → 2029 Accounting + Financial Cost Management (max 2; if CTA remaining ≥3, keep Accounting only) → 2030 Auditing + Corporate Strategy (if CTA complete; if a CTA retake is needed, one subject only) → Comprehensive after Professional Stage (no time limit). If only one CPA subject is possible in 2029, prefer Accounting.
