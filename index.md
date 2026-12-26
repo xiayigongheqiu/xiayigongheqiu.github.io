@@ -45,3 +45,5 @@ I built this site to introduce myself and share my blog posts. Thanks for stoppi
      alt="🦐🍥的微信赞赏码" 
      width="150" 
      style="display: block; margin: 0 auto;">
+
+<small style="color:#aaa;">De la 10-a de Aŭgusto de la jaro 2026-a</small>
