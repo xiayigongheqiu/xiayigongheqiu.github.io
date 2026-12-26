@@ -8,7 +8,7 @@ title: Xiāqiú's Website
 
 Welcome to my personal website! My nickname is <ruby>Xiāqiú<rt>虾球</rt></ruby>, which is short for my original online name <ruby>Xiāyígònghéqiú<rt>虾夷共和球</rt></ruby>. I've been using it for a long time, so please just call me <ruby>Xiāqiú<rt>虾球</rt></ruby>.
 
-I'm a transfeminine student of business with an Accounting Professional Qualification. I'm currently based in Shandong, China, and preparing to pursue postgraduate studies. I'm also an Esperantist who is interested in languages and a Minecraft player whose JEID is `XiaYiGongHeQiu` and whose BEID is `XiaYGHQiu`.
+I'm a transfeminine student of business with an Accounting Professional Qualification. I'm currently based in Shandong, China, and preparing to pursue postgraduate studies. I'm also an Esperantist who is interested in languages and a Minecraft player whose JEID is `XiaYiGongHeQiu` and whose BEID is `XiaYGHQiu`. I wish that one day I could help others with my professional abilities. *:3*
 
 I built this site to introduce myself and share my blog posts. Thanks for stopping by!
 
