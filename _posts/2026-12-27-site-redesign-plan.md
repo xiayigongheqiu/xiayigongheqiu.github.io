@@ -20,4 +20,4 @@ last_modified_at: 2026-12-27
 
 目前只是把方向写清楚，网站先不改。
 
-[https://github.com/xiayigongheqiu/xiayigongheqiu/tree/main/%E7%BD%91%E7%AB%99%E9%87%8D%E6%9E%84%E8%AE%A1%E5%88%92](https://github.com/xiayigongheqiu/xiayigongheqiu/tree/main/%E7%BD%91%E7%AB%99%E9%87%8D%E6%9E%84%E8%AE%A1%E5%88%92)<span style="font-size: 0.7em; color: #bbb; cursor: help;" title="灵感源于 Phesoca 和 Academic Pages">💡</span>
+[*网站重构计划*](https://github.com/xiayigongheqiu/xiayigongheqiu/tree/main/%E7%BD%91%E7%AB%99%E9%87%8D%E6%9E%84%E8%AE%A1%E5%88%92)<span style="font-size: 0.7em; color: #bbb; cursor: help;" title="灵感源于 Phesoca 和 Academic Pages">💡</span>
