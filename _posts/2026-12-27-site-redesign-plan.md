@@ -1,13 +1,14 @@
 ---
 layout: post
-title: "网站重构计划"
+title: "A Site Redesign Plan"
 date: 2026-12-27
 tags: [计划]
+last_modified_at: 2026-12-27
 ---
 
-我打算在未来慢慢整理一次个人网站。这里已经放着一些学习笔记、语言记录、生活计划和财税学习小工具；接下来想保留这些真实的内容和个人表达，只把结构和阅读体验整理得更清楚。
-
 <!--more-->
+
+我打算在未来慢慢整理一次个人网站。这里已经放着一些学习笔记、语言记录、生活计划和财税学习小工具；接下来想保留这些真实的内容和个人表达，只把结构和阅读体验整理得更清楚。
 
 具体来说：
 
@@ -18,3 +19,5 @@ tags: [计划]
 - 暂时不加评论，也不设固定时间表。未来如果内容更适合标准的学术作品集，不排除尝试 Academic Pages。
 
 目前只是把方向写清楚，网站先不改。
+
+[https://github.com/xiayigongheqiu/xiayigongheqiu/tree/main/%E7%BD%91%E7%AB%99%E9%87%8D%E6%9E%84%E8%AE%A1%E5%88%92](https://github.com/xiayigongheqiu/xiayigongheqiu/tree/main/%E7%BD%91%E7%AB%99%E9%87%8D%E6%9E%84%E8%AE%A1%E5%88%92)<span style="font-size: 0.7em; color: #bbb; cursor: help;" title="灵感源于 Phesoca 和 Academic Pages">💡</span>
