@@ -1,0 +1,23 @@
+---
+layout: post
+title: "Iom da Vortoj pri la Estonteco"
+date: 2026-12-29
+tags: [计划]
+last_modified_at: 2026-12-29
+---
+
+<!--more-->
+
+Ĉe la fino de la jaro 2026-a, mi volas diri ion ĉi tie.
+
+En la pasinta jaro, mi akiris mian <ruby>Kontadan Profesian Kvalifikon<rt>Accounting Professional Qualification</rt></ruby>. Mi surpriziĝis, ke mi povis akiri fierindan atingon en komercaj studoj. Do por la heredo, mi iros sur la vojo de komercaj studoj.
+
+De la komenco de printempo de la venonta jaro, mi preparos la <ruby>Nacian Magistran Programan Unuforman Allasan Ekzamenon<rt>Nationwide Master's Program Unified Admissions Examination</rt></ruby>, kaj mi volas fariĝi magistra studento de administro en komerca administro en kontadoscienco. Sed antaŭ tio, mi akiros mian diplomojn. Aprile mi duafoje partoprenos Mem-Instruan Altan Edukan Ekzamenon; Junie mi akiros mian unuan diplomon, kaj ekpreparos la restatajn lernobjektojn, kiuj estos Oktobre; Oktobre, mi partoprenos la finan ekzamenon, kaj akiros mian duan diplomon Decembre.
+
+En Oktobro de la jaro 2027-a, mi devos registriĝi por la Nacian Magistran Programan Unuforman Allasan Ekzamenon, kaj ne forgesu akiri belan foton tiame por la estontaj ekzamenoj kaj registriĝo je la magistra programo.
+
+Post la fino de la tuta Nacian Magistran Programan Unuforman Allasan Ekzamenon en Aprilo de la jaro 2028-a, mi ekpreparos la ekzamenojn de <ruby>Certigita Publika Kontisto<rt>Certified Public Accountant</rt></ruby> kaj <ruby>Certigita Imposta Agento<rt>Tax Advisor</rt></ruby>. Mi planas, ke mi devus pasi la ekzamenajn lernobjektojn dum la magistra programo kiel eble plej, speciale mi devus pasi la tutan ekzamenon de Certigita Imposta Agento pro ĝia malalteta malfacilo. La ekzamenaj lernobjektoj de Certigita Publika Kontisto povos resti post la magistra programo, kiel kvalifikoj kuracistaj. Krome, "(120200)MMgmt∩CPA∩CTA≠Ø", do bone uzu tion.
+
+Kaj mi pensas ankaŭ helpi la aliajn homojn de GLAT per "VTuber channel" pri mikroekonomio, financo, kaj imposto estontece.
+
+T.e. ĉio portempe, dankon por via legado.
