@@ -2,7 +2,7 @@
 layout: post
 title: "Iom da Vortoj pri la Estonteco"
 date: 2026-12-29
-tags: [计划]
+tags: [plan]
 last_modified_at: 2026-12-29
 ---
 
