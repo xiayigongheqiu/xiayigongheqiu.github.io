@@ -2,7 +2,7 @@
 layout: post
 title: "Arcaicam Esperantom el la Vikipedio"
 date: 2026-12-16
-tags: [lang]
+tags: [Language]
 last_modified_at: 2026-12-16
 ---
 
