@@ -3,7 +3,7 @@ layout: post
 title: "A Site Redesign Plan"
 date: 2026-12-27
 tags: [计划]
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-29
 ---
 
 <!--more-->
@@ -18,6 +18,8 @@ last_modified_at: 2026-12-27
 - 首页以笔记和工具为主，自我介绍收进右侧的一小栏。纯文字就够了，不再使用个人名片卡片和小标签；以后也许放一张不必是真人照片的小头像。
 - 现有七个财税学习工具继续保留原地址和原功能，只把它们放在更清楚的导航里。
 - 研究、教学、数据与代码、简历等栏目，等有了真实、愿意公开的内容再开放，不先摆空页面。以后要分享 Stata、SPSS、Python、R 的代码和数据，也会先考虑许可、隐私和复现条件：轻量说明留站内，大型或受限资料外置。
-- 暂时不加评论，也不设固定时间表。未来如果内容更适合标准的学术作品集，不排除尝试 [Academic Pages](https://academicpages.github.io/)。
+- 暂时不加评论，也不设固定时间表。未来如果内容更适合标准的学术作品集，不排除尝试 [Academic Pages](https://academicpages.github.io/)[^1]。
 
 目前只是把方向写清楚，网站先不改。
+
+[^1]: Mi pensas, ke mi pli bezonos ĝin (*Academic Pages*) pro scienceco, profesieco, kaj personeco miaj estontece.
