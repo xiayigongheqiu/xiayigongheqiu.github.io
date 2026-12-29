@@ -2,7 +2,7 @@
 layout: post
 title: "Simplex Algorithm"
 date: 2026-11-05
-tags: [Study]
+tags: [study]
 last_modified_at: 2026-12-01
 ---
 
