@@ -2,7 +2,7 @@
 layout: post
 title: "Eigenvalues & Eigenvectors"
 date: 2026-10-01
-tags: [学习]
+tags: [study]
 last_modified_at: 2026-10-01
 ---
 
