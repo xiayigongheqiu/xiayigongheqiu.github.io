@@ -2,7 +2,7 @@
 layout: post
 title: "A Site Redesign Plan"
 date: 2026-12-27
-tags: [plan]
+tags: [Plan]
 last_modified_at: 2026-12-29
 ---
 
