@@ -2,7 +2,7 @@
 layout: post
 title: "Linear Subspaces & Gram–Schmidt Orthogonalization"
 date: 2026-09-23
-tags: [学习]
+tags: [study]
 last_modified_at: 2026-10-28
 ---
 
