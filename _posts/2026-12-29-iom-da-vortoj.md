@@ -12,7 +12,7 @@ last_modified_at: 2026-12-29
 
 En la pasinta jaro, mi akiris mian <ruby>Kontadan Profesian Kvalifikon<rt>Accounting Professional Qualification</rt></ruby>. Mi surpriziĝis, ke mi povis akiri fierindan atingon en komercaj studoj. Do por la heredo, mi iros sur la vojo de komercaj studoj.
 
-De la komenco de printempo de la venonta jaro, mi preparos la <ruby>Nacian Magistran Programan Unuforman Allasan Ekzamenon<rt>Nationwide Master's Program Unified Admissions Examination</rt></ruby>, kaj mi volas fariĝi magistra studento de administro en komerca administro en kontadoscienco. Sed antaŭ tio, mi akiros mian diplomojn. Aprile mi duafoje partoprenos Mem-Instruan Altan Edukan Ekzamenon; Junie mi akiros mian unuan diplomon, kaj ekpreparos la restatajn lernobjektojn, kiuj estos Oktobre; Oktobre, mi partoprenos la finan ekzamenon, kaj akiros mian duan diplomon Decembre.
+De la komenco de printempo de la venonta jaro, mi preparos la <ruby>Nacian Magistran Programan Unuforman Allasan Ekzamenon<rt>Nationwide Master's Program Unified Admissions Examination</rt></ruby>, kaj mi volas fariĝi magistra studento de administro en komerca administro en kontadoscienco. Sed antaŭ tio, mi akiros mian diplomojn. Aprile mi duafoje partoprenos la <ruby>Mem-Instruan Altan Edukan Ekzamenon<rt>Self-Taught Higher Education Examination</rt></ruby>; Junie mi akiros mian unuan diplomon, kaj ekpreparos la restatajn lernobjektojn, kiuj estos Oktobre; Oktobre, mi partoprenos la finan ekzamenon, kaj akiros mian duan diplomon Decembre.
 
 En Oktobro de la jaro 2027-a, mi devos registriĝi por la Nacian Magistran Programan Unuforman Allasan Ekzamenon, kaj ne forgesu akiri belan foton tiame por la estontaj ekzamenoj kaj registriĝo je la magistra programo.
 
