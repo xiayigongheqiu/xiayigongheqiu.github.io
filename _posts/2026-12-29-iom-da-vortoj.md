@@ -18,6 +18,8 @@ En Oktobro de la jaro 2027-a, mi devos registriĝi por la Nacia Magistra Program
 
 Post la fino de la tuta Nacia Magistra Programa Unuforma Allasa Ekzameno en Marto de la jaro 2028-a, mi ekpreparos la ekzamenojn de <ruby>Certigita Publika Kontisto<rt>Certified Public Accountant</rt></ruby> kaj <ruby>Certigita Imposta Agento<rt>Tax Advisor</rt></ruby>. Mi pensas, ke mi devus pasi la ekzamenajn lernobjektojn de Certigita Publika Kontisto kaj Certigita Imposta Agento dum la magistra programo kiel eble plej, speciale mi devus pasi la tutan ekzamenon de Certigita Imposta Agento pro ĝia malalteta malfacilo; Malmultaj ekzamenaj lernobjektoj de Certigita Publika Kontisto povos resti post la magistra programo, kiel kvalifikoj kuracistaj. Krome, "(120200)<ruby>MMgmt<rt>Master of Management</rt></ruby>∩CPA∩CTA≠Ø", do bone uzu tion.
 
-Mi ankaŭ planas helpi la aliajn homojn de GLAT per VTuber-kanalo pri mikroekonomio, financo, kaj imposto estontece. Kaj mi ankaŭ konsiderus pri PhD estontece.
+Mi ankaŭ planas helpi la aliajn homojn de GLAT per VTuber-kanalo pri mikroekonomio, financo, kaj imposto estontece.
+
+Mi ankaŭ konsiderus <ruby>doktorajn studojn<rt>PhD</rt></ruby> kiel alian eblan vojon.
 
 T.e. ĉio portempe, dankon por via legado.
