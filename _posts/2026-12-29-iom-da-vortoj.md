@@ -3,7 +3,7 @@ layout: post
 title: "Iom da Vortoj pri la Estonteco"
 date: 2026-12-29
 tags: [plan]
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 ---
 
 <!--more-->
@@ -16,7 +16,7 @@ De la komenco de printempo de la venonta jaro, mi preparos la <ruby>Nacian Magis
 
 En Oktobro de la jaro 2027-a, mi devos registriĝi por la Nacia Magistra Programa Unuforma Allasa Ekzameno, kaj ne forgesu akiri belan foton tiame por la estontaj ekzamenoj kaj registriĝo por la magistra programo.
 
-Post la fino de la tuta Nacia Magistra Programa Unuforma Allasa Ekzameno en Marto de la jaro 2028-a, mi ekpreparos la ekzamenojn de <ruby>Certigita Publika Kontisto<rt>Certified Public Accountant</rt></ruby> kaj <ruby>Certigita Imposta Agento<rt>Tax Advisor</rt></ruby>. Mi pensas, ke mi devus pasi la ekzamenajn lernobjektojn de Certigita Publika Kontisto kaj Certigita Imposta Agento dum la magistra programo kiel eble plej, speciale mi devus pasi la tutan ekzamenon de Certigita Imposta Agento pro ĝia malalteta malfacilo; Malmultaj ekzamenaj lernobjektoj de Certigita Publika Kontisto povos resti post la magistra programo, kiel kvalifikoj kuracistaj. Krome, "(120200)<ruby>MMgmt<rt>Master of Management</rt></ruby>∩CPA∩CTA≠Ø", do bone uzu tion.
+Post la fino de la tuta Nacia Magistra Programa Unuforma Allasa Ekzameno en Marto de la jaro 2028-a, mi ekpreparos la ekzamenojn de <ruby>Certigita Publika Kontisto<rt>Certified Public Accountant</rt></ruby> kaj <ruby>Certigita Imposta Agento<rt>Tax Advisor</rt></ruby>. Mi pensas, ke mi devus pasi la ekzamenajn lernobjektojn de Certigita Publika Kontisto kaj Certigita Imposta Agento dum la magistra programo kiel eble plej, speciale mi devus pasi la tutan ekzamenon de Certigita Imposta Agento pro ĝia malalteta malfacilo; Malmultaj ekzamenaj lernobjektoj de Certigita Publika Kontisto povos resti post la magistra programo, kiel kvalifikoj kuracistaj. Krome, "(120200)<ruby>MMgmt<rt>Master of Management</rt></ruby>∩CPA∩CTA≠Ø", do bone uzu tion. Kompreneble, mi konsiderus aliajn legitimaĵojn havantajn gravegajn leĝajn kvalifikojn, ekzemple <ruby>Publika Valoristo<rt>Public Valuer</rt></ruby>.
 
 Mi ankaŭ planas helpi la aliajn homojn de GLAT per VTuber-kanalo pri mikroekonomio, financo, kaj imposto estontece.
 
