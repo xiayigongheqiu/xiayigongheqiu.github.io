@@ -3,7 +3,7 @@ layout: post
 title: "Iom da Vortoj pri la Estonteco"
 date: 2026-12-29
 tags: [plan]
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 ---
 
 <!--more-->
@@ -20,6 +20,6 @@ Post la fino de la tuta Nacia Magistra Programa Unuforma Allasa Ekzameno en Mart
 
 Mi ankaŭ planas helpi la aliajn homojn de GLAT per VTuber-kanalo pri mikroekonomio, financo, kaj imposto estontece.
 
-Mi ankaŭ konsiderus <ruby>doktorajn studojn<rt>PhD</rt></ruby> kiel alian eblan vojon.
+Mi ankaŭ konsiderus <ruby>doktorajn studojn<rt>PhD</rt></ruby> kiel alian eblan vojon. Ĉiuokaze, homo povas esti mult-dimensia, ne limu sin mem.
 
 T.e. ĉio portempe, dankon por via legado.
