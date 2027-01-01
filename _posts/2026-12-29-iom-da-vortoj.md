@@ -3,7 +3,7 @@ layout: post
 title: "Iom da Vortoj pri la Estonteco"
 date: 2026-12-29
 tags: [plan]
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 ---
 
 <!--more-->
@@ -23,3 +23,34 @@ Mi ankaŭ planas helpi la aliajn homojn de GLAT per VTuber-kanalo pri mikroekono
 Mi ankaŭ konsiderus <ruby>doktorajn studojn<rt>PhD</rt></ruby> kiel alian eblan vojon. Ĉiaokaze, homo povas esti mult-dimensia, ne limu sin mem.
 
 T.e. ĉio portempe, dankon por via legado.
+
+```mermaid
+kanban
+  done[DONE]
+    a1[Accounting Professional Qualification]
+  doing[DOING]
+    b1[Diploma of Big Data & Financial Management]
+    b2[BMgt]
+  todo[TODO]
+    c1["MMgt (student)"]
+    c2["CPA/CTA (candidate)"]
+```
+```mermaid
+quadrantChart
+    title Goals Matrix
+    x-axis Low importance --> High importance
+    y-axis Low urgency --> High urgency
+    quadrant-1 "Priority"
+    quadrant-2 "Urgent"
+    quadrant-3 "Defer"
+    quadrant-4 "Long-term"
+    "Diploma": [0.95, 0.98]
+    "BMgt": [0.94, 0.90]
+    "MMgt": [0.99, 0.49]
+    "CPA": [0.98, 0.33]
+    "CTA": [0.97, 0.48]
+    "CET": [0.50, 0.10]
+    "Channel": [0.30, 0.20]
+    "GAHT/RLE/SRS": [0.75, 0.50]
+```
+> *⒈ Estu (studento de) magistro de administro, kaj (kandidato de) Certigita Publika Kontisto kaj Imposta Konsilisto. ⒉ Ambaŭ ekstera kaj interna belecoj estas gravaj. ⒊ Ne forgesu la diversan personecon kaj hepi la aliajn per la profesiaj povoj.*
