@@ -34,6 +34,7 @@ kanban
   todo[TODO]
     c1["MMgt (student)"]
     c2["CPA/CTA (candidate)"]
+    c3[Self-actualization]
 ```
 ```mermaid
 quadrantChart
@@ -53,4 +54,3 @@ quadrantChart
     "Channel": [0.30, 0.20]
     "GAHT/RLE/SRS": [0.75, 0.50]
 ```
-> *⒈ Estu (studento de) magistro de administro, kaj (kandidato de) Certigita Publika Kontisto kaj Imposta Konsilisto. ⒉ Ambaŭ ekstera kaj interna belecoj estas gravaj. ⒊ Ne forgesu la diversan personecon kaj hepi la aliajn per la profesiaj povoj.*
