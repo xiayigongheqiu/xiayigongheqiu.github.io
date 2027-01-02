@@ -3,7 +3,7 @@ layout: post
 title: "Iom da Vortoj pri la Estonteco"
 date: 2026-12-29
 tags: [plan]
-last_modified_at: 2027-01-01
+last_modified_at: 2027-01-02
 ---
 
 <!--more-->
@@ -18,9 +18,7 @@ En Oktobro de la jaro 2027-a, mi devos registriĝi por la Nacia Magistra Program
 
 Post la fino de la tuta Nacia Magistra Programa Unuforma Allasa Ekzameno en Marto de la jaro 2028-a, mi ekpreparos la ekzamenojn de <ruby>Certigita Publika Kontisto<rt>Certified Public Accountant</rt></ruby> kaj <ruby>Certigita Imposta Agento<rt>Tax Advisor</rt></ruby>. Mi pensas, ke mi devus pasi la ekzamenajn lernobjektojn de Certigita Publika Kontisto kaj Certigita Imposta Agento dum la magistra programo kiel eble plej multajn, speciale mi devus pasi la tutan ekzamenon de Certigita Imposta Agento pro ĝia malalteta malfacilo; Malmultaj ekzamenaj lernobjektoj de Certigita Publika Kontisto povos resti post la magistra programo, same kiel je kuracistaj kvalifikoj, kiuj postulas longan trejnadon. Krome, "(120200)<ruby>MMgmt<rt>Master of Management</rt></ruby>∩CPA∩CTA≠Ø", do bone uzu tion. Kompreneble, mi konsiderus aliajn atestojn havantajn gravegajn leĝajn kvalifikojn, ekzemple <ruby>Publika Valoristo<rt>Public Valuer</rt></ruby>.
 
-Mi ankaŭ planas helpi la aliajn homojn de GLAT per VTuber-kanalo pri mikroekonomio, financo, kaj imposto estontece.
-
-Mi ankaŭ konsiderus <ruby>doktorajn studojn<rt>PhD</rt></ruby> kiel alian eblan vojon. Ĉiaokaze, homo povas esti mult-dimensia, ne limu sin mem.
+Mi volas helpi la aliajn homojn de GLAT per VTuber-kanalo pri mikroekonomio, financo, kaj imposto estontece. Mi ankaŭ konsiderus <ruby>doktorajn studojn<rt>PhD</rt></ruby> kiel alian eblan vojon. Ĉiaokaze, homo povas esti mult-dimensia, oni ne limigu sin mem.
 
 T.e. ĉio portempe, dankon por via legado.
 
@@ -33,7 +31,7 @@ kanban
     b2[BMgt]
   todo[TODO]
     c1["MMgt (student)"]
-    c2["CPA/CTA (candidate)"]
+    c2["CPA/CTA/CPV (candidate)"]
     c3[Self-actualization]
 ```
 ```mermaid
