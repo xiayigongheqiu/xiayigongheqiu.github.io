@@ -15,12 +15,15 @@ last_modified_at: 2027-01-02
 $$
 \pi_i = R_i - C_i
 $$
+
 $$
 C_i = c_ix_i + a_iL_i + F_i
 $$
+
 $$
 \text{期望总收益} = R_i = IL_iw_i
 $$
+
 $$
 \text{期望净收益} = IL_iw_i - (c_ix_i + a_iL_i + F_i)
 $$
