@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "A Study Note on AI Econ"
+title: "An Econ Study Note on AI"
 date: 2027-01-02
 tags: [study]
 last_modified_at: 2027-01-02
